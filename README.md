@@ -1,4 +1,4 @@
-# Orbit Guard
+# Orbit Guardian
 
 360° 지구 지키기 — 위성으로 지구를 지키는 모바일 세로형 슈팅 게임.
 

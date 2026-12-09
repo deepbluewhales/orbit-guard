@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Orbit Guard</title>
-<meta name="claude:search" content="A portrait, one-handed pixel-art arcade prototype where a small satellite orbits a round Earth and defends it from meteors and alien UFOs coming from every direction. Players rotate left or right along a single orbit, tap a fire button to shoot outward, recharge energy in a rotating sunlight zone and catch supply capsules launched from Earth. Includes a 30-second wave mode and an endless mode with local best scores. Similar to a circular shoot-em-up or Asteroids-style defense game.">
+<title>Orbit Guardian</title>
+<meta name="claude:search" content="Orbit Guardian: a portrait, one-handed pixel-art arcade prototype where a small satellite orbits a round Earth and defends it from meteors and alien UFOs coming from every direction. Players rotate left or right along a single orbit, tap a fire button to shoot outward, recharge energy in a rotating sunlight zone and catch supply capsules launched from Earth. Includes a 30-second wave mode and an endless mode with local best scores. Similar to a circular shoot-em-up or Asteroids-style defense game.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -175,7 +175,7 @@ function buzz(ms){try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}}
 
 function title(){
   S=null;paused=false;$('buff').textContent='';
-  ov.innerHTML=`<div class="card"><div class="logo px">ORBIT<br>GUARD</div><p class="sub">360° 지구 지키기</p>
+  ov.innerHTML=`<div class="card"><div class="logo px">ORBIT<br>GUARDIAN</div><p class="sub">360° 지구 지키기</p>
   <button class="big" data-act="wave">웨이브 모드</button><p class="note">30초마다 웨이브 · 최고 <span class="px">${best.wave}</span></p>
   <button class="big alt" data-act="endless">무한 모드</button><p class="note">점점 빨라져요 · 최고 <span class="px">${best.endless}</span></p>
   <ul class="how"><li>흰 유성은 피하기만 (대기권에서 타요)</li><li>회색 운석·혜성·UFO는 발사로 격추</li><li>위성이 맞거나 지구가 맞으면 위성 에너지 감소</li><li>노란 햇빛 구역에서 위성 에너지 회복</li><li>지구나 위성 중 하나라도 0이 되면 끝</li><li>지구에서 오르는 보급품을 위성으로 받기</li><li>웨이브마다 새 위협 등장 · 5웨이브마다 모선</li></ul></div>`;
