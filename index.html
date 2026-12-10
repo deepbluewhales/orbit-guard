@@ -64,11 +64,13 @@ button:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
 .big.alt{background:var(--cy);color:#06303a;box-shadow:0 4px 0 #2b8fa6}
 .big:active{transform:translateY(3px);box-shadow:0 1px 0 #0003}
 .note{margin:6px 0 0;font-size:13px;color:var(--mut)}
+details.how,.note,.sub,#pick,#toast,#setp{word-break:keep-all}
 details.how{margin:16px 0 0;text-align:left;background:#0b1026aa;border:2px solid #2f3a6e}
 .how summary{list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:44px;padding:0 12px;cursor:pointer;font-size:14px;color:#c8cff0}
 .how summary::-webkit-details-marker{display:none}.how summary em{font-style:normal;font-size:12px;color:var(--cy)}
 .how summary .ls,.how[open] summary .mr{display:none}.how[open] summary .ls{display:inline}
-.how ul{margin:0;padding:0 12px 12px 28px;font-size:13px;color:#c8cff0}
+.how ul{margin:0;padding:0 12px 12px 28px;font-size:13px;color:#c8cff0;max-height:44vh;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#34407a transparent}
+.how li{margin:3px 0}.how li.hg{list-style:none;margin:12px 0 4px -16px;color:var(--cy);font-size:12px;font-weight:700;letter-spacing:.5px}.how li.hg:first-child{margin-top:2px}
 .lang{display:inline-flex;gap:4px;margin:0 0 16px;padding:3px;background:#0b1026;border:1px solid #2f3a6e;border-radius:22px}
 .lang button{min-height:36px;padding:0 16px;border-radius:18px;font-size:13px;color:var(--mut);background:none}.lang button.sel{background:#2f3a6e;color:#fff}
 .how li{margin:2px 0}
@@ -234,9 +236,13 @@ ko:{earth:'지구',sat:'위성',pause:'일시정지',padHint:'조종대를 돌�
   skip:'건너뛰기 ›',e1:'20번의 공습이 끝났습니다.',e2:'쏟아지던 유성우와 운석,<br>궤도를 가로막던 우주 쓰레기,<br>지구를 노리던 UFO와 외계 함대,<br>모든 것을 삼키던 블랙홀까지.',e3:'단 한 기의 수호 위성이<br>마지막 순간까지 궤도를 지켰습니다.',
   e4:'모든 위협으로부터<br>지구를 안전하게 지켜낸 당신에게<br>지구의 모든 인류가<br>깊은 고마움과 감사를 전합니다.',e5:'“고마워요, Orbit Guardian.”',eScore:'최종 점수',eTime:'지킨 시간',eKill:'격추',
   e6:'하지만 우주의 위협은 끝나지 않았습니다.<br><b style="color:#7fe6ff;font-weight:500">무한 모드</b>에서 당신의 한계에 도전해 보세요.',logoAlt:'Deepbluewhales Lab 로고',tryEndless:'무한 모드 도전',menu:'메뉴로',
-  sub:'지구의 마지막 방어선',wave:'웨이브 모드',waveNote:c=>`20웨이브 · 최종 보스를 잡으면 엔딩${c?' · ★클리어':''} · 최고`,endless:'무한 모드',endNote:'끝없이 버티기 · 모든 위협 등장 · 최고',
+  sub:"Earth's Last Line of Defense",wave:'웨이브 모드',waveNote:c=>`20웨이브 · 최종 보스를 잡으면 엔딩${c?' · ★클리어':''} · 최고`,endless:'무한 모드',endNote:'끝없이 버티기 · 모든 위협 등장 · 최고',
   howT:'게임 설명',more:'더보기',
-  how:['흰 유성은 피하기만 (대기권에서 타요)','회색 운석·혜성·UFO는 발사로 격추','위성이 맞거나 지구가 맞으면 위성 에너지 감소','노란 햇빛 구역에서 위성 에너지 회복','지구나 위성 중 하나라도 0이 되면 끝','지구에서 오르는 보급품을 위성으로 받기','무기가 오르면 위성에 부품이 붙어요. 시간이 지나거나 맞으면 부하가 쌓이고, 100%면 부품이 떨어져 한 단계 하락','격추·햇빛·시간으로 광역 폭탄 게이지를 모아 오른쪽 아래 버튼으로 발사','웨이브마다 새 위협 등장 · 5웨이브마다 모선'],
+  how:[['조작',['하단 조종대를 돌리면 위성이 같은 방향으로 회전','조종대를 누르고 있는 동안 자동 발사 · 총알 무제한','왼쪽 아래 톱니바퀴에서 조종 감도 설정']],
+    ['생존',['지구 HP와 위성 에너지 중 하나라도 0이 되면 게임 오버','위성이 맞거나 지구가 맞으면 위성 에너지 감소','노란 햇빛 구역에 있으면 위성 에너지 회복','화면 가장자리 화살표가 화면 밖에서 오는 위협 방향을 알려줘요']],
+    ['위협',['흰 유성: 피하기만 하면 대기권에서 타서 사라져요','회색 운석·우주 쓰레기·혜성·UFO·자폭 드론·장갑 운석: 발사로 격추','유성우: 빨간 경보 방향에서 유성이 한꺼번에 쏟아져요','블랙홀: 총알과 보급품을 빨아들이고 위성을 끌어당겨요 · 광역 폭탄으로만 제거, 버티면 저절로 사라져요','모선: 5웨이브마다 등장 · 레이저와 드론 공격, 격파하면 보급품']],
+    ['보급·무기',['보급품: 궤도 위 과녁과 조종대 레이더에 표시된 지점으로 가서 받기 (노랑 에너지 · 초록 수리 · 주황 무기 · 하늘 보호막)','무기는 최대 Lv.5 · 오를 때마다 위성에 부품이 붙어요','시간이 지나거나 맞으면 부하가 쌓이고, 100%면 부품이 떨어져 한 단계 하락 · 무기 보급품을 받으면 부하 해소','광역 폭탄: 격추·햇빛·시간으로 게이지를 모아 오른쪽 아래 버튼으로 발사 · 화면 안 모든 위협에 피해 3','보호막: 12초 동안 지구를 감싸는 두 번째 방어선']],
+    ['모드',['웨이브 모드: 30초씩 20웨이브 · 18~20웨이브는 고난도 · 20웨이브 최종 보스를 잡으면 엔딩','무한 모드: 끝없이 버티며 최고 점수 도전 · 모선은 2분마다']]],
   endlessStart:'무한 모드 시작',resume:'계속하기',satDead:'위성이 파괴됐어요',earthDead:'지구가 멸망했어요',newBest:'새 최고 기록!',best:'최고 기록',score:'점수',time:'지킨 시간',reached:'도달 웨이브',kills:'격추',gunLv:'무기 레벨',retry:'다시 하기',
   newt:{h:['블랙홀','총알과 보급품을 빨아들여요 · 광역 폭탄으로만 제거'],d:['우주 쓰레기','궤도를 돌며 위성 길을 막아요'],u:['UFO','지구에 레이저를 쏴요'],c:['혜성','빠르게 돌진해요'],k:['자폭 드론','위성을 쫓아와요'],a:['장갑 운석','아주 단단하고 쪼개져요'],rain:['유성우 경보','한 방향에서 유성이 쏟아져요'],M:['모선 출현!','격파하면 보급품을 떨궈요']},
   finalBoss:'최종 보스: 외계 기함 출현!',finalBossD:'격파하면 지구를 지켜낼 수 있어요',mother:'모선 출현!',motherD:'격파하면 보급품을 떨궈요',satLow:'위성 에너지 위험! 햇빛 구역으로',
@@ -252,7 +258,11 @@ en:{earth:'Earth',sat:'Sat',pause:'Pause',padHint:'Turn the wheel to steer · ho
   e6:'But the threats from space never end.<br>Test your limits in <b style="color:#7fe6ff;font-weight:500">Endless Mode</b>.',logoAlt:'Deepbluewhales Lab logo',tryEndless:'Try Endless Mode',menu:'Main Menu',
   sub:"Earth's Last Line of Defense",wave:'Wave Mode',waveNote:c=>`20 waves · beat the final boss for the ending${c?' · ★Cleared':''} · Best`,endless:'Endless Mode',endNote:'Survive forever · every threat appears · Best',
   howT:'How to play',more:'More',
-  how:['White meteors: just dodge them (they burn up in the atmosphere)','Shoot down grey asteroids, comets and UFOs','Hits on the satellite or on Earth drain satellite energy','Stay in the yellow sunlight zone to recharge','The game ends if Earth or the satellite reaches 0','Catch supply capsules launched from Earth','Weapon upgrades add parts to your satellite. Load builds over time and when hit; at 100% a part breaks off and you drop a level','Fill the area bomb gauge by shooting, sunlight and time, then fire it with the bottom-right button','New threats every wave · a mothership every 5 waves'],
+  how:[['Controls',['Turn the wheel at the bottom and the satellite turns the same way','Hold the wheel to auto-fire · unlimited bullets','Set steering sensitivity with the gear at the bottom left']],
+    ['Survival',['Game over if Earth HP or satellite energy hits 0','Hits on the satellite or on Earth drain satellite energy','Stay in the yellow sunlight zone to recharge satellite energy','Arrows on the screen edge show where off-screen threats are coming from']],
+    ['Threats',['White meteors: just dodge them, they burn up in the atmosphere','Grey asteroids, space debris, comets, UFOs, kamikaze drones, armored asteroids: shoot them down','Meteor shower: meteors pour in from the red warning direction','Black hole: swallows bullets and supplies and pulls your satellite · only an area bomb removes it, or wait until it collapses','Mothership: every 5 waves · lasers and drones, drops supplies when destroyed']],
+    ['Supplies & Weapons',['Supplies: move to the target marked on the orbit and on the wheel radar to catch them (yellow energy · green repair · orange weapon · cyan shield)','Weapons go up to Lv.5 · each level adds a part to your satellite','Load builds over time and when hit; at 100% a part breaks off and you drop a level · a weapon supply clears the load','Area bomb: fill the gauge by shooting, sunlight and time, then fire with the bottom-right button · 3 damage to every threat on screen','Shield: a second defense line around Earth for 12 seconds']],
+    ['Modes',['Wave Mode: 20 waves of 30 seconds · waves 18-20 are extra hard · beat the final boss in wave 20 for the ending','Endless Mode: survive as long as you can for a high score · a mothership every 2 minutes']]],
   endlessStart:'Endless Mode',resume:'Resume',satDead:'Satellite destroyed',earthDead:'Earth has fallen',newBest:'New best score!',best:'Best',score:'Score',time:'Time defended',reached:'Wave reached',kills:'Kills',gunLv:'Weapon level',retry:'Play Again',
   newt:{h:['Black hole','Swallows bullets and supplies · only an area bomb removes it'],d:['Space debris','Spins around the orbit and blocks your path'],u:['UFO','Fires lasers at Earth'],c:['Comet','Charges in fast'],k:['Kamikaze drone','Chases your satellite'],a:['Armored asteroid','Very tough and splits apart'],rain:['Meteor shower','Meteors pour in from one direction'],M:['Mothership incoming!','Destroy it to get supplies']},
   finalBoss:'Final boss: Alien flagship!',finalBossD:'Destroy it to save Earth',mother:'Mothership incoming!',motherD:'Destroy it to get supplies',satLow:'Satellite energy low! Get to the sunlight',
@@ -287,7 +297,7 @@ function title(){
   <div class="logo px">ORBIT<br>GUARDIAN<span class="l360">360</span></div><p class="sub">${T('sub')}</p>
   <button class="big" data-act="wave">${T('wave')}</button><p class="note">${T('waveNote',best.clear)} <span class="px">${best.wave}</span></p>
   <button class="big alt" data-act="endless">${T('endless')}</button><p class="note">${T('endNote')} <span class="px">${best.endless}</span></p>
-  <details class="how"><summary><span>${T('howT')}</span><em><span class="mr">${T('more')} ▾</span><span class="ls">${LANG==='ko'?'접기':'Less'} ▴</span></em></summary><ul>${T('how').map(x=>`<li>${x}</li>`).join('')}</ul></details></div>`;
+  <details class="how"><summary><span>${T('howT')}</span><em><span class="mr">${T('more')} ▾</span><span class="ls">${LANG==='ko'?'접기':'Less'} ▴</span></em></summary><ul>${T('how').map(([h,it])=>`<li class="hg">${h}</li>`+it.map(x=>`<li>${x}</li>`).join('')).join('')}</ul></details></div>`;
   ov.hidden=false;
 }
 function start(mode){
