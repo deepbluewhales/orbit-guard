@@ -35,15 +35,15 @@ button:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
 #hud{grid-template-columns:auto minmax(0,1fr) auto 44px}
 </style>
 <div id="hud">
-  <span class="lab">지구</span><div class="bar"><i id="hpb"></i></div><span id="score" class="num px">0</span>
-  <button id="pz" class="px" aria-label="일시정지">II</button>
-  <span class="lab">위성</span><div class="bar"><i id="enb"></i></div><span id="info" class="num px">-</span>
+  <span class="lab" data-i="earth">지구</span><div class="bar"><i id="hpb"></i></div><span id="score" class="num px">0</span>
+  <button id="pz" class="px" aria-label="일시정지" data-ia="pause">II</button>
+  <span class="lab" data-i="sat">위성</span><div class="bar"><i id="enb"></i></div><span id="info" class="num px">-</span>
 </div>
 
 <style>
 #stage{flex:1;position:relative;background:#050817;border:1px solid #1d2550;border-radius:14px;overflow:hidden;touch-action:none}
 #c{display:block;position:absolute;left:0;top:0}
-#pick{position:absolute;top:30px;z-index:3;left:50%;transform:translate(-50%,-10px) scale(.9);display:flex;align-items:center;gap:8px;background:#0b1026f0;border:3px solid #2f3a6e;padding:8px 14px;opacity:0;transition:.18s;pointer-events:none;white-space:nowrap}
+#pick{position:absolute;top:58px;max-width:calc(100% - 24px);z-index:3;left:50%;transform:translate(-50%,-10px) scale(.9);display:flex;align-items:center;gap:8px;background:#0b1026f0;border:3px solid #2f3a6e;padding:8px 14px;opacity:0;transition:.18s;pointer-events:none;white-space:normal;width:max-content}
 #pick.on{opacity:1;transform:translate(-50%,0) scale(1)}
 #pick i{width:16px;height:16px;flex:none;box-shadow:inset 0 0 0 2px #fff8}
 #pick b{font-size:16px}#pick span{font-size:13px;color:#c8cff0}
@@ -52,7 +52,7 @@ button:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
 .set{display:flex;align-items:center;gap:10px;margin-top:12px;text-align:left}.set>span{width:2.6em;font-size:13px;color:var(--mut)}
 .seg{flex:1;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px}
 .seg button{min-height:40px;background:#0b1026;border:2px solid #2f3a6e;font-size:14px}.seg button.sel{background:#2f3a6e;border-color:var(--cy);color:#fff}
-#toast{position:absolute;top:84px;z-index:3;left:50%;transform:translate(-50%,-8px);background:#0b1026e6;border:2px solid #2f3a6e;padding:4px 12px;font-size:14px;opacity:0;transition:.2s;pointer-events:none;white-space:nowrap}
+#toast{position:absolute;top:112px;max-width:calc(100% - 24px);text-align:center;z-index:3;left:50%;transform:translate(-50%,-8px);background:#0b1026e6;border:2px solid #2f3a6e;padding:4px 12px;font-size:14px;opacity:0;transition:.2s;pointer-events:none;white-space:normal;width:max-content}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 #ov{position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;overflow-y:auto;background:#060a1ce0;padding:20px 16px max(20px,env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch;touch-action:pan-y}
 #ov[hidden]{display:none}
@@ -64,7 +64,13 @@ button:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
 .big.alt{background:var(--cy);color:#06303a;box-shadow:0 4px 0 #2b8fa6}
 .big:active{transform:translateY(3px);box-shadow:0 1px 0 #0003}
 .note{margin:6px 0 0;font-size:13px;color:var(--mut)}
-.how{text-align:left;margin:18px 0 0;padding:10px 12px 10px 28px;background:#0b1026aa;border:2px solid #2f3a6e;font-size:13px;color:#c8cff0}
+details.how{margin:16px 0 0;text-align:left;background:#0b1026aa;border:2px solid #2f3a6e}
+.how summary{list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:44px;padding:0 12px;cursor:pointer;font-size:14px;color:#c8cff0}
+.how summary::-webkit-details-marker{display:none}.how summary em{font-style:normal;font-size:12px;color:var(--cy)}
+.how summary .ls,.how[open] summary .mr{display:none}.how[open] summary .ls{display:inline}
+.how ul{margin:0;padding:0 12px 12px 28px;font-size:13px;color:#c8cff0}
+.lang{display:inline-flex;gap:4px;margin:0 0 16px;padding:3px;background:#0b1026;border:1px solid #2f3a6e;border-radius:22px}
+.lang button{min-height:36px;padding:0 16px;border-radius:18px;font-size:13px;color:var(--mut);background:none}.lang button.sel{background:#2f3a6e;color:#fff}
 .how li{margin:2px 0}
 .stats{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin:14px 0 6px;text-align:left;font-size:15px}
 .stats b{font-family:Silkscreen,monospace;font-weight:400;text-align:right}
@@ -124,10 +130,10 @@ button:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
     <g id="dsup"></g><g id="dsat"><circle cx="15" r="5" fill="#ffd84a" fill-opacity=".18"/><rect x="13" y="-2" width="4" height="4" rx=".6" fill="url(#gGold)"/><rect x="14" y="-6.2" width="2" height="3.6" fill="#3b82f6"/><rect x="14" y="2.6" width="2" height="3.6" fill="#3b82f6"/></g>
     <ellipse cx="-7" cy="-11" rx="11" ry="4.5" fill="#ffffff" fill-opacity=".1" transform="rotate(-25 -7 -11)"/>
   </svg>
-  <small>조종대를 돌려 조종 · 누르는 동안 자동 발사</small>
-  <button id="gear" aria-label="감도 설정"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#c8cff0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
-  <button id="bomb" aria-label="광역 폭탄" disabled><svg viewBox="0 0 80 80" width="80" height="80"><circle cx="40" cy="40" r="35" fill="none" stroke="#2a3366" stroke-width="5"/><circle id="bring" cx="40" cy="40" r="35" fill="none" stroke="#ff9a3c" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 220" transform="rotate(-90 40 40)"/></svg><span class="bin"><b id="bpct" class="px">0%</b><small>광역 폭탄</small></span></button>
-  <div id="setp" hidden><b>조종 감도</b><p>조종대를 돌린 만큼 위성이 도는 정도</p><div class="seg"><button data-sens="1">낮음</button><button data-sens="2">보통</button><button data-sens="3">높음</button></div></div>
+  <small data-i="padHint">조종대를 돌려 조종 · 누르는 동안 자동 발사</small>
+  <button id="gear" aria-label="감도 설정" data-ia="gearAria"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#c8cff0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+  <button id="bomb" aria-label="광역 폭탄" data-ia="bomb" disabled><svg viewBox="0 0 80 80" width="80" height="80"><circle cx="40" cy="40" r="35" fill="none" stroke="#2a3366" stroke-width="5"/><circle id="bring" cx="40" cy="40" r="35" fill="none" stroke="#ff9a3c" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 220" transform="rotate(-90 40 40)"/></svg><span class="bin"><b id="bpct" class="px">0%</b><small data-i="bomb">광역 폭탄</small></span></button>
+  <div id="setp" hidden><b data-i="sensT">조종 감도</b><p data-i="sensD">조종대를 돌린 만큼 위성이 도는 정도</p><div class="seg"><button data-sens="1">낮음</button><button data-sens="2">보통</button><button data-sens="3">높음</button></div></div>
 </div>
 
 </div>
@@ -139,7 +145,7 @@ button:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
 #gear:active{transform:scale(.94)}
 #bomb{position:absolute;right:8px;bottom:22px;width:80px;height:80px;background:none;color:#8a93b8;padding:0;border-radius:50%}
 #bomb svg{position:absolute;inset:0;border-radius:50%;background:rgba(11,16,38,.9)}
-.bin{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}.bin b{font-size:19px;font-weight:400;color:#c8cff0}.bin small{font-size:11px;color:var(--mut);margin-top:3px;font-weight:700}
+.bin{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}.bin b{font-size:19px;font-weight:400;color:#c8cff0}.bin small{font-size:11px;color:var(--mut);margin-top:3px;font-weight:700;max-width:62px;text-align:center;line-height:1.15}
 #bomb.ready{color:#ffd84a;animation:bpulse 1s ease-in-out infinite}
 #bomb.ready .bin b,#bomb.ready .bin small{color:#fff3c4}
 #bomb.ready svg{background:rgba(120,40,10,.9);box-shadow:0 0 18px #ff9a3c,0 0 4px #ffd84a}
@@ -190,23 +196,23 @@ button:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
 </style>
 <div id="end" hidden>
   <div class="scn"><img id="eimg" src="assets/ending.jpg" alt=""><canvas id="ecv"></canvas></div>
-  <button id="eskip">건너뛰기 ›</button>
+  <button id="eskip" data-i="skip">건너뛰기 ›</button>
   <div class="roll"><div class="rin" id="erin">
     <p class="eh">MISSION COMPLETE</p>
-    <p>20번의 공습이 끝났습니다.</p>
-    <p>쏟아지던 유성우와 운석,<br>궤도를 가로막던 우주 쓰레기,<br>지구를 노리던 UFO와 외계 함대,<br>모든 것을 삼키던 블랙홀까지.</p>
-    <p>단 한 기의 수호 위성이<br>마지막 순간까지 궤도를 지켰습니다.</p>
-    <p>모든 위협으로부터<br>지구를 안전하게 지켜낸 당신에게<br>지구의 모든 인류가<br>깊은 고마움과 감사를 전합니다.</p>
-    <p class="eq">“고마워요, Orbit Guardian.”</p>
-    <p class="es">최종 점수 <b id="escore">0</b><br>지킨 시간 <b id="etime">0:00</b> · 격추 <b id="ekill">0</b></p>
-    <p>하지만 우주의 위협은 끝나지 않았습니다.<br><b style="color:#7fe6ff;font-weight:500">무한 모드</b>에서 당신의 한계에 도전해 보세요.</p>
+    <p data-i="e1">20번의 공습이 끝났습니다.</p>
+    <p data-ih="e2">쏟아지던 유성우와 운석,<br>궤도를 가로막던 우주 쓰레기,<br>지구를 노리던 UFO와 외계 함대,<br>모든 것을 삼키던 블랙홀까지.</p>
+    <p data-ih="e3">단 한 기의 수호 위성이<br>마지막 순간까지 궤도를 지켰습니다.</p>
+    <p data-ih="e4">모든 위협으로부터<br>지구를 안전하게 지켜낸 당신에게<br>지구의 모든 인류가<br>깊은 고마움과 감사를 전합니다.</p>
+    <p class="eq" data-i="e5">“고마워요, Orbit Guardian.”</p>
+    <p class="es"><span data-i="eScore">최종 점수</span> <b id="escore">0</b><br><span data-i="eTime">지킨 시간</span> <b id="etime">0:00</b> · <span data-i="eKill">격추</span> <b id="ekill">0</b></p>
+    <p data-ih="e6">하지만 우주의 위협은 끝나지 않았습니다.<br><b style="color:#7fe6ff;font-weight:500">무한 모드</b>에서 당신의 한계에 도전해 보세요.</p>
     <div class="ecr"><h3>ORBIT GUARDIAN 360</h3>
       <dl><dt>Planning</dt><dd>DEEPBLUEWHALES LAB</dd><dt>Game Design</dt><dd>DEEPBLUEWHALES LAB</dd><dt>Development</dt><dd>DEEPBLUEWHALES LAB</dd><dt>Art &amp; Visual Effects</dt><dd>DEEPBLUEWHALES LAB</dd><dt>Level Design</dt><dd>DEEPBLUEWHALES LAB</dd><dt>Special Thanks</dt><dd>Every Earth Guardian</dd></dl></div>
     <p class="eq">Thank you for playing</p>
   </div></div>
   <div class="efin" id="efin" hidden>
-    <img class="dbwlogo" src="assets/dbw-logo.webp" alt="Deepbluewhales Lab 로고"><div class="dbw2">DEEPBLUEWHALES LAB</div><div class="dbw3">Orbit Guardian 360 · © 2026</div>
-    <button class="big alt" data-end="endless">무한 모드 도전</button><button class="big" data-end="menu">메뉴로</button>
+    <img class="dbwlogo" src="assets/dbw-logo.webp" alt="Deepbluewhales Lab 로고" data-ialt="logoAlt"><div class="dbw2">DEEPBLUEWHALES LAB</div><div class="dbw3">Orbit Guardian 360 · © 2026</div>
+    <button class="big alt" data-end="endless" data-i="tryEndless">무한 모드 도전</button><button class="big" data-end="menu" data-i="menu">메뉴로</button>
   </div>
 </div>
 </div>
@@ -223,6 +229,49 @@ let S=null,paused=false,best={wave:0,endless:0},demoT=0;
 try{best=Object.assign(best,JSON.parse(localStorage.getItem('og-best')||'{}'))}catch(e){}
 const cfg={sens:2},SENS=[0,.009,.015,.023],DIALK=[0,.75,1,1.4];
 try{Object.assign(cfg,JSON.parse(localStorage.getItem('og-cfg')||'{}'))}catch(e){}
+const I18N={
+ko:{earth:'지구',sat:'위성',pause:'일시정지',padHint:'조종대를 돌려 조종 · 누르는 동안 자동 발사',gearAria:'감도 설정',bomb:'광역 폭탄',sensT:'조종 감도',sensD:'조종대를 돌린 만큼 위성이 도는 정도',low:'낮음',mid:'보통',high:'높음',
+  skip:'건너뛰기 ›',e1:'20번의 공습이 끝났습니다.',e2:'쏟아지던 유성우와 운석,<br>궤도를 가로막던 우주 쓰레기,<br>지구를 노리던 UFO와 외계 함대,<br>모든 것을 삼키던 블랙홀까지.',e3:'단 한 기의 수호 위성이<br>마지막 순간까지 궤도를 지켰습니다.',
+  e4:'모든 위협으로부터<br>지구를 안전하게 지켜낸 당신에게<br>지구의 모든 인류가<br>깊은 고마움과 감사를 전합니다.',e5:'“고마워요, Orbit Guardian.”',eScore:'최종 점수',eTime:'지킨 시간',eKill:'격추',
+  e6:'하지만 우주의 위협은 끝나지 않았습니다.<br><b style="color:#7fe6ff;font-weight:500">무한 모드</b>에서 당신의 한계에 도전해 보세요.',logoAlt:'Deepbluewhales Lab 로고',tryEndless:'무한 모드 도전',menu:'메뉴로',
+  sub:'지구를 지키는 360° 궤도 슈팅',wave:'웨이브 모드',waveNote:c=>`20웨이브 · 최종 보스를 잡으면 엔딩${c?' · ★클리어':''} · 최고`,endless:'무한 모드',endNote:'끝없이 버티기 · 모든 위협 등장 · 최고',
+  howT:'게임 설명',more:'더보기',
+  how:['흰 유성은 피하기만 (대기권에서 타요)','회색 운석·혜성·UFO는 발사로 격추','위성이 맞거나 지구가 맞으면 위성 에너지 감소','노란 햇빛 구역에서 위성 에너지 회복','지구나 위성 중 하나라도 0이 되면 끝','지구에서 오르는 보급품을 위성으로 받기','무기가 오르면 위성에 부품이 붙어요. 시간이 지나거나 맞으면 부하가 쌓이고, 100%면 부품이 떨어져 한 단계 하락','격추·햇빛·시간으로 광역 폭탄 게이지를 모아 오른쪽 아래 버튼으로 발사','웨이브마다 새 위협 등장 · 5웨이브마다 모선'],
+  endlessStart:'무한 모드 시작',resume:'계속하기',satDead:'위성이 파괴됐어요',earthDead:'지구가 멸망했어요',newBest:'새 최고 기록!',best:'최고 기록',score:'점수',time:'지킨 시간',reached:'도달 웨이브',kills:'격추',gunLv:'무기 레벨',retry:'다시 하기',
+  newt:{h:['블랙홀','총알과 보급품을 빨아들여요 · 광역 폭탄으로만 제거'],d:['우주 쓰레기','궤도를 돌며 위성 길을 막아요'],u:['UFO','지구에 레이저를 쏴요'],c:['혜성','빠르게 돌진해요'],k:['자폭 드론','위성을 쫓아와요'],a:['장갑 운석','아주 단단하고 쪼개져요'],rain:['유성우 경보','한 방향에서 유성이 쏟아져요'],M:['모선 출현!','격파하면 보급품을 떨궈요']},
+  finalBoss:'최종 보스: 외계 기함 출현!',finalBossD:'격파하면 지구를 지켜낼 수 있어요',mother:'모선 출현!',motherD:'격파하면 보급품을 떨궈요',satLow:'위성 에너지 위험! 햇빛 구역으로',
+  finalKill:'최종 보스 격파! +5000',finalKillD:'지구를 지켜냈어요!',motherKill:'모선 격파! +2000',motherKillD:'보급품이 올라와요',bombReady:'광역 폭탄 준비 완료!',bombReadyD:'오른쪽 아래 버튼을 눌러 발사',
+  noThreat:'화면에 위협이 없어요 · 아껴둘게요',bombHit:n=>`위협 ${n}개에 3씩 피해`,danger:w=>`위험 구간 ${w}/20`,dangerD:'적이 훨씬 많고 강해져요',waveClear:b=>'웨이브 클리어 +'+b,
+  rain:'유성우 경보',rainD:'빨간 표시 방향에서 쏟아져요',holeGone:'블랙홀이 사라졌어요',satHit:'위성 피격!',holeAte:'블랙홀이 보급품을 삼켰어요',supLost:'보급품이 우주로 날아갔어요',
+  supn:{e:'에너지 팩',h:'수리 키트',w:'무기 업그레이드',s:'보호막'},gname:['','싱글 샷','래피드 샷','트리플 샷','헤비 트리플','스프레드 샷'],wdesc:['','단발','연사 속도 업','3방향 확산탄','확산탄 + 공격력 2배','5방향 확산탄'],
+  supE:'위성 에너지 +50',supH:'지구 HP +20',cooled:' · 부하 해소',maxed:'이미 최대 · +200점',supS:'12초 동안 두 번째 방어선',
+  shockOff:'충격으로 모듈 분리!',overOff:'과부하! 모듈 분리',dropTo:(l,n)=>`Lv.${l} ${n}로 하락`,fire:'발사!',load:'부하',shield:s=>`보호막 ${s}초`},
+en:{earth:'Earth',sat:'Sat',pause:'Pause',padHint:'Turn the wheel to steer · hold to auto-fire',gearAria:'Sensitivity',bomb:'Area Bomb',sensT:'Steering sensitivity',sensD:'How far the satellite turns for each turn of the wheel',low:'Low',mid:'Normal',high:'High',
+  skip:'Skip ›',e1:'The twentieth assault is over.',e2:'Raining meteors and asteroids,<br>space debris blocking the orbit,<br>UFOs and an alien fleet targeting Earth,<br>even the black holes that swallowed everything.',e3:'A single guardian satellite<br>held its orbit to the very end.',
+  e4:'To you, who kept Earth safe<br>from every threat,<br>all of humanity sends<br>its deepest gratitude.',e5:'“Thank you, Orbit Guardian.”',eScore:'Final score',eTime:'Time defended',eKill:'Kills',
+  e6:'But the threats from space never end.<br>Test your limits in <b style="color:#7fe6ff;font-weight:500">Endless Mode</b>.',logoAlt:'Deepbluewhales Lab logo',tryEndless:'Try Endless Mode',menu:'Main Menu',
+  sub:'A 360° orbit shooter to defend Earth',wave:'Wave Mode',waveNote:c=>`20 waves · beat the final boss for the ending${c?' · ★Cleared':''} · Best`,endless:'Endless Mode',endNote:'Survive forever · every threat appears · Best',
+  howT:'How to play',more:'More',
+  how:['White meteors: just dodge them (they burn up in the atmosphere)','Shoot down grey asteroids, comets and UFOs','Hits on the satellite or on Earth drain satellite energy','Stay in the yellow sunlight zone to recharge','The game ends if Earth or the satellite reaches 0','Catch supply capsules launched from Earth','Weapon upgrades add parts to your satellite. Load builds over time and when hit; at 100% a part breaks off and you drop a level','Fill the area bomb gauge by shooting, sunlight and time, then fire it with the bottom-right button','New threats every wave · a mothership every 5 waves'],
+  endlessStart:'Endless Mode',resume:'Resume',satDead:'Satellite destroyed',earthDead:'Earth has fallen',newBest:'New best score!',best:'Best',score:'Score',time:'Time defended',reached:'Wave reached',kills:'Kills',gunLv:'Weapon level',retry:'Play Again',
+  newt:{h:['Black hole','Swallows bullets and supplies · only an area bomb removes it'],d:['Space debris','Spins around the orbit and blocks your path'],u:['UFO','Fires lasers at Earth'],c:['Comet','Charges in fast'],k:['Kamikaze drone','Chases your satellite'],a:['Armored asteroid','Very tough and splits apart'],rain:['Meteor shower','Meteors pour in from one direction'],M:['Mothership incoming!','Destroy it to get supplies']},
+  finalBoss:'Final boss: Alien flagship!',finalBossD:'Destroy it to save Earth',mother:'Mothership incoming!',motherD:'Destroy it to get supplies',satLow:'Satellite energy low! Get to the sunlight',
+  finalKill:'Final boss destroyed! +5000',finalKillD:'You saved Earth!',motherKill:'Mothership destroyed! +2000',motherKillD:'Supplies are on the way',bombReady:'Area bomb ready!',bombReadyD:'Tap the bottom-right button to fire',
+  noThreat:'No threats on screen · saving it',bombHit:n=>`${n} threats hit for 3 damage`,danger:w=>`Danger zone ${w}/20`,dangerD:'More and stronger enemies',waveClear:b=>'Wave clear +'+b,
+  rain:'Meteor shower',rainD:'Incoming from the red marker',holeGone:'The black hole vanished',satHit:'Satellite hit!',holeAte:'A black hole swallowed the supplies',supLost:'Supplies drifted into space',
+  supn:{e:'Energy pack',h:'Repair kit',w:'Weapon upgrade',s:'Shield'},gname:['','Single Shot','Rapid Shot','Triple Shot','Heavy Triple','Spread Shot'],wdesc:['','single fire','faster fire rate','3-way spread','spread + double damage','5-way spread'],
+  supE:'Satellite energy +50',supH:'Earth HP +20',cooled:' · load cleared',maxed:'Already maxed · +200 pts',supS:'Second defense line for 12s',
+  shockOff:'Impact! Module lost!',overOff:'Overload! Module lost',dropTo:(l,n)=>`Dropped to Lv.${l} ${n}`,fire:'FIRE!',load:'Load',shield:s=>`Shield ${s}s`}};
+let LANG='ko';
+const L=()=>I18N[LANG],T=(k,...a)=>{const v=L()[k]??I18N.ko[k];return typeof v==='function'?v(...a):v};
+function applyLang(){document.documentElement.lang=LANG;
+  document.querySelectorAll('[data-i]').forEach(el=>{el.textContent=T(el.dataset.i)});
+  document.querySelectorAll('[data-ih]').forEach(el=>{el.innerHTML=T(el.dataset.ih)});
+  document.querySelectorAll('[data-ia]').forEach(el=>{el.setAttribute('aria-label',T(el.dataset.ia))});
+  document.querySelectorAll('[data-ialt]').forEach(el=>{el.setAttribute('alt',T(el.dataset.ialt))});
+  const sp=document.querySelectorAll('[data-sens]');if(sp.length)['low','mid','high'].forEach((k,i)=>sp[i]&&(sp[i].textContent=T(k)))}
+
+LANG=cfg.lang||((navigator.language||'').toLowerCase().startsWith('ko')?'ko':'en');
 function applyCfg(){}
 function saveCfg(){try{localStorage.setItem('og-cfg',JSON.stringify(cfg))}catch(e){}applyCfg()}
 const touch={id:null,x:0,y:0,dial:false,ang:0};
@@ -234,17 +283,18 @@ function buzz(ms){try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}}
 
 function title(){
   S=null;paused=false;$('buff').textContent='';
-  ov.innerHTML=`<div class="card"><div class="logo px">ORBIT<br>GUARDIAN<span class="l360">360</span></div><p class="sub">지구를 지키는 360° 궤도 슈팅</p>
-  <button class="big" data-act="wave">웨이브 모드</button><p class="note">20웨이브 · 최종 보스를 잡으면 엔딩${best.clear?' · ★클리어':''} · 최고 <span class="px">${best.wave}</span></p>
-  <button class="big alt" data-act="endless">무한 모드</button><p class="note">끝없이 버티기 · 모든 위협 등장 · 최고 <span class="px">${best.endless}</span></p>
-  <ul class="how"><li>흰 유성은 피하기만 (대기권에서 타요)</li><li>회색 운석·혜성·UFO는 발사로 격추</li><li>위성이 맞거나 지구가 맞으면 위성 에너지 감소</li><li>노란 햇빛 구역에서 위성 에너지 회복</li><li>지구나 위성 중 하나라도 0이 되면 끝</li><li>지구에서 오르는 보급품을 위성으로 받기</li><li>무기가 오르면 위성에 부품이 붙어요. 시간이 지나거나 맞으면 부하가 쌓이고, 100%면 부품이 떨어져 한 단계 하락</li><li>격추·햇빛·시간으로 광역 폭탄 게이지를 모아 오른쪽 아래 버튼으로 발사</li><li>웨이브마다 새 위협 등장 · 5웨이브마다 모선</li></ul></div>`;
+  ov.innerHTML=`<div class="card"><div class="lang" role="group" aria-label="Language"><button data-lang="ko" class="${LANG==='ko'?'sel':''}">한글</button><button data-lang="en" class="${LANG==='en'?'sel':''}">ENGLISH</button></div>
+  <div class="logo px">ORBIT<br>GUARDIAN<span class="l360">360</span></div><p class="sub">${T('sub')}</p>
+  <button class="big" data-act="wave">${T('wave')}</button><p class="note">${T('waveNote',best.clear)} <span class="px">${best.wave}</span></p>
+  <button class="big alt" data-act="endless">${T('endless')}</button><p class="note">${T('endNote')} <span class="px">${best.endless}</span></p>
+  <details class="how"><summary><span>${T('howT')}</span><em><span class="mr">${T('more')} ▾</span><span class="ls">${LANG==='ko'?'접기':'Less'} ▴</span></em></summary><ul>${T('how').map(x=>`<li>${x}</li>`).join('')}</ul></details></div>`;
   ov.hidden=false;
 }
 function start(mode){
   S={mode,t:0,wave:1,wt:0,brk:0,hp:100,en:100,a:-Math.PI/2,wl:1,cd:0,sh:0,score:0,kills:0,bomb:0,blast:0,load:0,D:[],win:0,winT:0,bh:6,E:[],B:[],P:[],R:[],mf:0,U:[],L:[],sun:rnd(0,TAU),sp:1.2,su:3.5,uf:14,bt:120,rt:8,boss:0,rain:null,seen:{},shake:0,flash:0,hurt:0,low:0,dead:0,shown:0};
-  paused=false;ov.hidden=true;toast(mode==='wave'?'WAVE 1':'무한 모드 시작');
+  paused=false;ov.hidden=true;toast(mode==='wave'?'WAVE 1/20':T('endlessStart'));
 }
-function pause(){if(!S||S.dead)return;paused=true;ov.innerHTML=`<div class="card"><div class="ttl px" style="color:var(--en)">PAUSE</div><button class="big" data-act="resume">계속하기</button><button class="big alt" data-act="menu">메뉴로</button></div>`;ov.hidden=false}
+function pause(){if(!S||S.dead)return;paused=true;ov.innerHTML=`<div class="card"><div class="ttl px" style="color:var(--en)">PAUSE</div><button class="big" data-act="resume">${T('resume')}</button><button class="big alt" data-act="menu">${T('menu')}</button></div>`;ov.hidden=false}
 const endEl=$('end'),erin=$('erin'),efin=$('efin');
 
 function showEnding(){const m=S.mode;best.clear=1;if(S.score>best[m])best[m]=S.score;try{localStorage.setItem('og-best',JSON.stringify(best))}catch(e){}
@@ -256,12 +306,12 @@ efin.addEventListener('click',e=>{const b=e.target.closest('[data-end]');if(!b)r
 function gameOver(){
   const m=S.mode,isBest=S.score>best[m];if(isBest){best[m]=S.score;try{localStorage.setItem('og-best',JSON.stringify(best))}catch(e){}}
   const mm=Math.floor(S.t/60),ss=String(Math.floor(S.t%60)).padStart(2,'0');
-  ov.innerHTML=`<div class="card"><div class="ttl">${S.cause==='sat'?'위성이 파괴됐어요':'지구가 멸망했어요'}</div><p class="note">${isBest?'새 최고 기록!':'최고 기록 '+best[m]}</p>
-  <div class="stats"><span>점수</span><b>${S.score}</b><span>지킨 시간</span><b>${mm}:${ss}</b>${m==='wave'?`<span>도달 웨이브</span><b>${S.wave}/${MAXW}</b>`:''}<span>격추</span><b>${S.kills}</b><span>무기 레벨</span><b>Lv${S.wl}</b></div>
-  <button class="big" data-act="${m}">다시 하기</button><button class="big alt" data-act="menu">메뉴로</button></div>`;
+  ov.innerHTML=`<div class="card"><div class="ttl">${S.cause==='sat'?T('satDead'):T('earthDead')}</div><p class="note">${isBest?T('newBest'):T('best')+' '+best[m]}</p>
+  <div class="stats"><span>${T('score')}</span><b>${S.score}</b><span>${T('time')}</span><b>${mm}:${ss}</b>${m==='wave'?`<span>${T('reached')}</span><b>${S.wave}/${MAXW}</b>`:''}<span>${T('kills')}</span><b>${S.kills}</b><span>${T('gunLv')}</span><b>Lv${S.wl}</b></div>
+  <button class="big" data-act="${m}">${T('retry')}</button><button class="big alt" data-act="menu">${T('menu')}</button></div>`;
   ov.hidden=false;
 }
-ov.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
+ov.addEventListener('click',e=>{const lg=e.target.closest('button[data-lang]');if(lg){LANG=lg.dataset.lang;cfg.lang=LANG;saveCfg();applyLang();title();return}const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
   if(a==='wave'||a==='endless')start(a);else if(a==='resume'){paused=false;ov.hidden=true}else if(a==='menu')title()});
 $('pz').addEventListener('click',()=>{if(paused){paused=false;ov.hidden=true}else pause()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&S&&!paused)pause()});
@@ -301,7 +351,7 @@ addEventListener('keyup',e=>{if(KM[e.code])keys[KM[e.code]]=0});
 const MAXW=20,D=()=>S.mode==='wave'?S.wave:1+S.t/25,HARD=()=>S.mode==='wave'?Math.max(0,S.wave-17):0;
 const satXY=()=>[CX+Math.cos(S.a)*RO,CY+Math.sin(S.a)*RO];
 
-const NEWT={h:['블랙홀','총알과 보급품을 빨아들여요 · 광역 폭탄으로만 제거'],d:['우주 쓰레기','궤도를 돌며 위성 길을 막아요'],u:['UFO','지구에 레이저를 쏴요'],c:['혜성','빠르게 돌진해요'],k:['자폭 드론','위성을 쫓아와요'],a:['장갑 운석','아주 단단하고 쪼개져요'],rain:['유성우 경보','한 방향에서 유성이 쏟아져요'],M:['모선 출현!','격파하면 보급품을 떨궈요']};
+const NEWT=new Proxy({},{get:(o,k)=>L().newt[k]});
 function first(k){if(S.seen[k]||!NEWT[k])return;S.seen[k]=1;banner('#ff4d6d',NEWT[k][0],NEWT[k][1])}
 function spawn(d){const a=rnd(0,TAU),r=RSP,pool=[['s',5],['b',Math.min(4,1.5+d*.3)]];
   const hd=HARD();if(d>=2)pool.push(['d',1.1]);if(d>=4)pool.push(['c',.6+hd*.3]);if(d>=6)pool.push(['k',1+hd*.5]);if(d>=7)pool.push(['a',.5+hd*.3]);
@@ -316,7 +366,7 @@ function spawn(d){const a=rnd(0,TAU),r=RSP,pool=[['s',5],['b',Math.min(4,1.5+d*.
 function drone(a,r,v){return{k:'k',a,r,v,hp:1,s:3,hf:0,x:CX+Math.cos(a)*r,y:CY+Math.sin(a)*r}}
 function spawnU(d){first('u');S.E.push({k:'u',a:rnd(0,TAU),r:RSP,v:22,hp:4+Math.floor(d/3),s:5,w:rnd(.3,.5)*(Math.random()<.5?-1:1),ft:2.2,hf:0})}
 function spawnBoss(d,fin){const hp=fin?240:40+Math.round(d*5)+HARD()*15;
-  if(fin)banner('#ff2d55','최종 보스: 외계 기함 출현!','격파하면 지구를 지켜낼 수 있어요');else banner('#8b5cf6','모선 출현!','격파하면 보급품을 떨궈요');
+  if(fin)banner('#ff2d55',T('finalBoss'),T('finalBossD'));else banner('#8b5cf6',T('mother'),T('motherD'));
   S.E.push({k:'M',fin:!!fin,a:rnd(0,TAU),r:RSP,v:20,hp,mhp:hp,s:fin?19:13,w:(fin?.12:.16)*(Math.random()<.5?-1:1),ft:3,st:4,hf:0});S.boss=1}
 function spawnHole(){first('h');const a=rnd(0,TAU);S.E.push({k:'h',a,r:RSP,tr:rnd(56,70),v:32,hp:3,s:6,w:rnd(.05,.09)*(Math.random()<.5?-1:1),life:rnd(22,28),hf:0})}
 function pickSup(){const q=Math.random(),lowHp=S.hp<50;
@@ -330,7 +380,7 @@ function boom(x,y,c,n){if(n>=10)S.R.push({x,y,r:1,t:.45,v:n*2.2});for(let i=0;i<
 function burn(x,y){for(let i=0;i<6;i++)S.P.push({x:x+rnd(-1,1),y:y+rnd(-1,1),vx:rnd(-8,8),vy:rnd(-8,8),t:rnd(.2,.45),c:Math.random()<.5?'#ff9a3c':'#ffd84a'})}
 function hurtEarth(dm){S.hp=Math.max(0,S.hp-dm);S.shake=.35;S.flash=.25;buzz(40);
   if(S.hp<=0)die('earth');else hurtSat(dm*.5)}
-function hurtSat(n){if(S.dead)return;S.en=Math.max(0,S.en-n);if(S.en<=0)die('sat');else if(S.en<25&&S.low<=0){S.low=3;toast('위성 에너지 위험! 햇빛 구역으로')}}
+function hurtSat(n){if(S.dead)return;S.en=Math.max(0,S.en-n);if(S.en<=0)die('sat');else if(S.en<25&&S.low<=0){S.low=3;toast(T('satLow'))}}
 function die(cause){if(S.dead)return;S.dead=.001;S.cause=cause;S.E=[];S.U=[];buzz(200);
   if(cause==='earth'){boom(CX,CY,'#ff9a3c',60);boom(CX,CY,'#4cc26a',30);boom(CX,CY,'#2f6fd6',40)}
   else{const[sx,sy]=satXY();boom(sx,sy,'#ffffff',40);boom(sx,sy,'#3a8bff',25);boom(sx,sy,'#ff9a3c',25)}}
@@ -340,15 +390,15 @@ function kill(e,byBomb){e.dead=1;S.kills++;S.score+=PTS[e.k];if(!byBomb)addBomb(
   boom(e.x,e.y,KC[e.k]||'#c9ccd3',e.k==='s'?5:e.k==='M'?60:12);
   if(e.k==='b')for(const o of[-.07,.07])S.E.push({k:'s',a:e.a+o,r:e.r,v:rnd(10,14),hp:1,s:1.5,da:o*1.5});
   if(e.k==='a')for(const o of[-.06,.06])S.E.push({k:'b',a:e.a+o,r:e.r,v:rnd(6,9),hp:2,s:4,hf:0});
-  if(e.k==='M'&&e.fin){S.boss=0;S.win=1;S.winT=0;S.score+=5000;S.shake=1.2;S.blast=.7;for(let i=0;i<4;i++)boom(e.x+rnd(-12,12),e.y+rnd(-6,6),['#ff9a3c','#ffd84a','#ff4d6d','#b48cff'][i],40);banner('#ffd84a','최종 보스 격파! +5000','지구를 지켜냈어요!');buzz([80,60,120]);return}
-  if(e.k==='M'){S.boss=0;S.shake=.6;banner('#8b5cf6','모선 격파! +2000','보급품이 올라와요');
+  if(e.k==='M'&&e.fin){S.boss=0;S.win=1;S.winT=0;S.score+=5000;S.shake=1.2;S.blast=.7;for(let i=0;i<4;i++)boom(e.x+rnd(-12,12),e.y+rnd(-6,6),['#ff9a3c','#ffd84a','#ff4d6d','#b48cff'][i],40);banner('#ffd84a',T('finalKill'),T('finalKillD'));buzz([80,60,120]);return}
+  if(e.k==='M'){S.boss=0;S.shake=.6;banner('#8b5cf6',T('motherKill'),T('motherKillD'));
     S.U.push({a:e.a,r:RE+1,w:.8,k:'w'},{a:e.a+Math.PI,r:RE+1,w:.8,k:'h'})}}
-function addBomb(n){if(!S||S.dead)return;const was=S.bomb>=100;S.bomb=Math.min(100,S.bomb+n);if(!was&&S.bomb>=100)banner('#ff9a3c','광역 폭탄 준비 완료!','오른쪽 아래 버튼을 눌러 발사')}
+function addBomb(n){if(!S||S.dead)return;const was=S.bomb>=100;S.bomb=Math.min(100,S.bomb+n);if(!was&&S.bomb>=100)banner('#ff9a3c',T('bombReady'),T('bombReadyD'))}
 const onScr=e=>!e.dead&&e.x>=-4&&e.x<=W+4&&e.y>=-4&&e.y<=H+4;
-function useBomb(){if(!S||S.dead||paused||S.bomb<100)return;if(!S.E.some(onScr)){toast('화면에 위협이 없어요 · 아껴둘게요');return}S.bomb=0;S.blast=.7;S.shake=.5;S.flash=0;buzz([30,40,60]);
+function useBomb(){if(!S||S.dead||paused||S.bomb<100)return;if(!S.E.some(onScr)){toast(T('noThreat'));return}S.bomb=0;S.blast=.7;S.shake=.5;S.flash=0;buzz([30,40,60]);
   let n=0;for(const e of S.E){if(e.dead||e.x<-4||e.x>W+4||e.y<-4||e.y>H+4)continue;n++;e.hp-=3;e.hf=.25;
     if(e.hp<=0)kill(e,true);else boom(e.x,e.y,'#ffd84a',10)}
-  S.E=S.E.filter(e=>!e.dead);banner('#ff9a3c','광역 폭탄!',`위협 ${n}개에 3씩 피해`)}
+  S.E=S.E.filter(e=>!e.dead);banner('#ff9a3c',T('bomb')+'!',T('bombHit',n))}
 $('bomb').addEventListener('click',e=>{e.stopPropagation();useBomb()});
 function laser(e,dm){const guard=S.sh>0?RS:RA,x2=CX+Math.cos(e.a)*guard,y2=CY+Math.sin(e.a)*guard;S.L.push({x1:e.x,y1:e.y,x2,y2,t:.25});
   if(S.sh>0)boom(x2,y2,'#7fe6ff',5);else{hurtEarth(dm);burn(x2,y2)}}
@@ -357,8 +407,8 @@ function update(dt){
   if(S.dead){S.dead+=dt;S.shake=Math.max(S.shake,.15);fx(dt);if(S.dead>1.8&&!S.shown){S.shown=1;gameOver()}return}
   S.t+=dt;S.sun=(S.sun+.11*dt)%TAU;S.low-=dt;S.flash=Math.max(0,S.flash-dt);S.shake=Math.max(0,S.shake-dt);S.hurt=Math.max(0,S.hurt-dt);S.mf-=dt;
   if(S.mode==='wave'){
-    if(S.brk>0){S.brk-=dt;if(S.brk<=0){S.wave++;S.wt=0;toast(S.wave===MAXW?'FINAL WAVE 20/20':'WAVE '+S.wave+'/'+MAXW);if(S.wave>=18&&S.wave<MAXW)banner('#ff4d6d','위험 구간 '+S.wave+'/'+MAXW,'적이 훨씬 많고 강해져요');if(S.wave%5===0)spawnBoss(S.wave,S.wave===MAXW)}}
-    else if(!S.win){S.wt+=dt;if(S.boss||S.wave===MAXW)S.wt=Math.min(S.wt,29.5);if(S.wt>=30){S.brk=3.5;const b=300*S.wave;S.score+=b;toast('웨이브 클리어 +'+b)}}}
+    if(S.brk>0){S.brk-=dt;if(S.brk<=0){S.wave++;S.wt=0;toast(S.wave===MAXW?'FINAL WAVE 20/20':'WAVE '+S.wave+'/'+MAXW);if(S.wave>=18&&S.wave<MAXW)banner('#ff4d6d',T('danger',S.wave),T('dangerD'));if(S.wave%5===0)spawnBoss(S.wave,S.wave===MAXW)}}
+    else if(!S.win){S.wt+=dt;if(S.boss||S.wave===MAXW)S.wt=Math.min(S.wt,29.5);if(S.wt>=30){S.brk=3.5;const b=300*S.wave;S.score+=b;toast(T('waveClear',b))}}}
   if(S.win){S.winT+=dt;S.E=[];S.rain=null;fx(dt);if(S.winT>3.2&&!S.shown){S.shown=1;showEnding()}return}
   const d=D();
   if(S.mode==='endless'){S.bt-=dt;if(S.bt<=0&&!S.boss){S.bt=120;spawnBoss(d)}}
@@ -372,7 +422,7 @@ function update(dt){
   if(S.brk<=0){S.sp-=dt;if(S.sp<=0){S.sp=Math.max(HARD()?.3:.38,1.6-d*.1)*rnd(.7,1.3)*(S.boss?1.8:1)/(1+HARD()*.2);spawn(d)}
     if(d>=3){S.uf-=dt;if(S.uf<=0){S.uf=Math.max(7-HARD()*1.3,18-d)*(S.boss?2:1);spawnU(d)}}
     if(d>=9&&!S.E.some(e=>e.k==='h')){S.bh-=dt;if(S.bh<=0){S.bh=rnd(26,36)-HARD()*3;spawnHole()}}
-    if(d>=7&&!S.rain){S.rt-=dt;if(S.rt<=0){S.rt=rnd(22,30);S.rain={a:rnd(0,TAU),warn:2.2,left:12,tick:0};banner('#ff4d6d','유성우 경보','빨간 표시 방향에서 쏟아져요')}}}
+    if(d>=7&&!S.rain){S.rt-=dt;if(S.rt<=0){S.rt=rnd(22,30);S.rain={a:rnd(0,TAU),warn:2.2,left:12,tick:0};banner('#ff4d6d',T('rain'),T('rainD'))}}}
   if(S.rain){const R=S.rain;if(R.warn>0)R.warn-=dt;else{R.tick-=dt;if(R.tick<=0){R.tick=.16;S.E.push({k:'s',a:R.a+rnd(-.28,.28),r:RSP,v:rnd(20,26),hp:1,s:1.5});if(--R.left<=0)S.rain=null}}}
   S.su-=dt;if(S.su<=0){S.su=rnd(6,9);S.U.push({a:rnd(0,TAU),r:RE+1,w:2.8,w0:2.8,k:pickSup()})}
   const[sx,sy]=satXY(),guard=S.sh>0?RS:RA;
@@ -380,43 +430,43 @@ function update(dt){
     if(e.k==='u'||e.k==='M'){const orb=e.k==='M'?74:76;
       if(e.r>orb)e.r-=e.v*dt;else{e.a+=e.w*dt;e.ft-=dt;if(e.ft<=0){e.ft=e.fin?rnd(2,2.8):e.k==='M'?rnd(3,4):rnd(2.6,3.6);laser(e,e.fin?9:e.k==='M'?7:4)}
         if(e.k==='M'){e.st-=dt;if(e.st<=0){e.st=e.fin?4.5:6;for(const o of(e.fin?[-.3,0,.3]:[-.25,.25]))S.E.push(drone(e.a+o,e.r,30))}}}}
-    else if(e.k==='h'){if(e.r>e.tr)e.r-=e.v*dt;else e.a+=e.w*dt;e.life-=dt;if(e.life<=0){e.dead=1;S.R.push({x:e.x,y:e.y,r:2,t:.5,v:-6});boom(e.x,e.y,'#b48cff',14);toast('블랙홀이 사라졌어요')}
+    else if(e.k==='h'){if(e.r>e.tr)e.r-=e.v*dt;else e.a+=e.w*dt;e.life-=dt;if(e.life<=0){e.dead=1;S.R.push({x:e.x,y:e.y,r:2,t:.5,v:-6});boom(e.x,e.y,'#b48cff',14);toast(T('holeGone'))}
       const da=adiff(e.a,S.a);if(Math.abs(da)<1)S.a=(S.a+Math.sign(da)*.14*(1-Math.abs(da))*dt+TAU)%TAU}
     else if(e.k==='k'){const dx=sx-e.x,dy=sy-e.y,l=Math.hypot(dx,dy)||1;e.x+=dx/l*e.v*dt;e.y+=dy/l*e.v*dt;e.r=Math.hypot(e.x-CX,e.y-CY);e.a=Math.atan2(e.y-CY,e.x-CX)}
     else if(e.k==='d'){e.r-=(e.r>RO+16?e.v:2.2)*dt;e.a+=e.w*dt;e.spin+=dt*4}
     else{e.r-=e.v*dt;if(e.da)e.a+=e.da*dt}
     if(e.k!=='k'){e.x=CX+Math.cos(e.a)*e.r;e.y=CY+Math.sin(e.a)*e.r}if(e.hf>0)e.hf-=dt;
     if(e.k==='u'||e.k==='M'||e.k==='h')continue;
-    if(Math.hypot(e.x-sx,e.y-sy)<e.s+3.5){e.dead=1;hurtSat({s:10,b:20,c:18,d:12,k:18,a:30}[e.k]);addLoad(LH[e.k],1);S.hurt=.4;S.shake=.2;boom(e.x,e.y,'#ffffff',8);buzz(25);toast('위성 피격!')}
+    if(Math.hypot(e.x-sx,e.y-sy)<e.s+3.5){e.dead=1;hurtSat({s:10,b:20,c:18,d:12,k:18,a:30}[e.k]);addLoad(LH[e.k],1);S.hurt=.4;S.shake=.2;boom(e.x,e.y,'#ffffff',8);buzz(25);toast(T('satHit'))}
     else if(e.r<=guard){e.dead=1;if(S.sh>0)boom(e.x,e.y,'#7fe6ff',6);else if(e.k==='s')burn(e.x,e.y);else{hurtEarth({b:12,c:18,d:3,k:6,a:25}[e.k]);boom(e.x,e.y,'#ff9a3c',14)}}}
   const holes=S.E.filter(e=>e.k==='h'&&!e.dead);
   for(const b of S.B){for(const h of holes){const dx=h.x-b.x,dy=h.y-b.y,dd=Math.hypot(dx,dy);if(dd<3.5){b.dead=1;break}if(dd<36){const f=Math.min(1400,26000/(dd*dd+40));b.vx+=dx/dd*f*dt;b.vy+=dy/dd*f*dt}}if(b.dead)continue;
     b.x+=b.vx*dt;b.y+=b.vy*dt;if(Math.hypot(b.x-CX,b.y-CY)>RSP){b.dead=1;continue}
     for(const e of S.E){if(!e.dead&&e.k!=='h'&&Math.hypot(e.x-b.x,e.y-b.y)<e.s+2){b.dead=1;e.hp-=b.dmg;e.hf=.08;if(e.hp<=0)kill(e);else boom(b.x,b.y,'#ffd84a',3);break}}}
-  for(const u of S.U){if(u.w>0){u.w-=dt;continue}u.r+=24*dt;{const ux=CX+Math.cos(u.a)*u.r,uy=CY+Math.sin(u.a)*u.r;if(holes.some(h=>Math.hypot(h.x-ux,h.y-uy)<14)){u.dead=1;boom(ux,uy,'#b48cff',8);toast('블랙홀이 보급품을 삼켰어요');continue}}
+  for(const u of S.U){if(u.w>0){u.w-=dt;continue}u.r+=24*dt;{const ux=CX+Math.cos(u.a)*u.r,uy=CY+Math.sin(u.a)*u.r;if(holes.some(h=>Math.hypot(h.x-ux,h.y-uy)<14)){u.dead=1;boom(ux,uy,'#b48cff',8);toast(T('holeAte'));continue}}
     if(Math.abs(adiff(u.a,S.a))*RO<9&&Math.abs(u.r-RO)<7){u.dead=1;applySup(u.k);boom(sx,sy,SUPC[u.k],10)}
-    else if(u.r>RSP-50){u.dead=1;toast('보급품이 우주로 날아갔어요')}}
+    else if(u.r>RSP-50){u.dead=1;toast(T('supLost'))}}
   S.E=S.E.filter(e=>!e.dead);S.B=S.B.filter(b=>!b.dead);S.U=S.U.filter(u=>!u.dead);
   for(const l of S.L)l.t-=dt;S.L=S.L.filter(l=>l.t>0);fx(dt);
 }
-const SUPN={e:'에너지 팩',h:'수리 키트',w:'무기 업그레이드',s:'보호막'};
-const GNAME=['','싱글 샷','래피드 샷','트리플 샷','헤비 트리플','스프레드 샷'];
-const WDESC=['','단발','연사 속도 업','3방향 확산탄','확산탄 + 공격력 2배','5방향 확산탄'];
+const SUPN=new Proxy({},{get:(o,k)=>L().supn[k]});
+const GNAME=new Proxy({},{get:(o,k)=>L().gname[k]});
+const WDESC=new Proxy({},{get:(o,k)=>L().wdesc[k]});
 let pickT=0;
 function pickMsg(k,desc){banner(SUPC[k],SUPN[k],desc)}
 function banner(col,ttl,desc){const el=$('pick');el.innerHTML=`<i style="background:${col}"></i><b>${ttl}</b><span>${desc}</span>`;
   el.classList.remove('on');void el.offsetWidth;el.classList.add('on');clearTimeout(pickT);pickT=setTimeout(()=>el.classList.remove('on'),1900);buzz(20)}
 function applySup(k){
-  if(k==='e'){S.en=Math.min(100,S.en+50);pickMsg(k,'위성 에너지 +50')}
-  else if(k==='h'){S.hp=Math.min(100,S.hp+20);pickMsg(k,'지구 HP +20')}
-  else if(k==='w'){const c=S.load>5?' · 부하 해소':'';S.load=0;if(S.wl<5){S.wl++;pickMsg(k,`Lv.${S.wl} ${GNAME[S.wl]} · ${WDESC[S.wl]}${c}`)}else{S.score+=200;pickMsg(k,'이미 최대 · +200점'+c)}}
-  else{S.sh=12;pickMsg(k,'12초 동안 두 번째 방어선')}
+  if(k==='e'){S.en=Math.min(100,S.en+50);pickMsg(k,T('supE'))}
+  else if(k==='h'){S.hp=Math.min(100,S.hp+20);pickMsg(k,T('supH'))}
+  else if(k==='w'){const c=S.load>5?T('cooled'):'';S.load=0;if(S.wl<5){S.wl++;pickMsg(k,`Lv.${S.wl} ${GNAME[S.wl]} · ${WDESC[S.wl]}${c}`)}else{S.score+=200;pickMsg(k,T('maxed')+c)}}
+  else{S.sh=12;pickMsg(k,T('supS'))}
   S.score+=20;}
 const LR=[0,0,1.4,1.9,2.5,3.1],LH={s:20,d:20,c:35,k:35,b:50,a:100};
 function addLoad(n,hit){if(!S||S.dead||S.wl<=1){if(S)S.load=0;return}S.load=Math.min(100,S.load+n);if(S.load>=100)overload(hit)}
 function overload(hit){const lv=S.wl,[sx,sy]=satXY(),ox=Math.cos(S.a),oy=Math.sin(S.a);S.wl--;S.load=0;
   S.D.push({x:sx,y:sy,vx:ox*22+rnd(-10,10),vy:oy*22+rnd(-10,10),rot:S.a,vr:rnd(-7,7),t:1.6,lv});boom(sx,sy,'#ff9a3c',14);boom(sx,sy,'#ffd84a',8);S.shake=Math.max(S.shake,.3);buzz([40,30,40]);
-  banner('#ff4d6d',hit?'충격으로 모듈 분리!':'과부하! 모듈 분리',`Lv.${S.wl} ${GNAME[S.wl]}로 하락`)}
+  banner('#ff4d6d',hit?T('shockOff'):T('overOff'),T('dropTo',S.wl,GNAME[S.wl]))}
 function fx(dt){for(const d of S.D){d.x+=d.vx*dt;d.y+=d.vy*dt;d.rot+=d.vr*dt;d.t-=dt;if(Math.random()<.5)S.P.push({x:d.x,y:d.y,vx:rnd(-6,6),vy:rnd(-6,6),t:.3,c:'#ffb347'})}S.D=S.D.filter(d=>d.t>0);for(const g of S.R){g.r+=g.v*dt;g.t-=dt}S.R=S.R.filter(g=>g.t>0);for(const p of S.P){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=.96;p.vy*=.96;p.t-=dt}S.P=S.P.filter(p=>p.t>0)}
 
 let SC=4;const Q=6;
@@ -611,7 +661,7 @@ function draw(t){
     if(S.mf>0)glow(sx+ox*5,sy+oy*5,4,'rgba(255,240,190,1)');
     if(S.hurt>0&&Math.sin(t*40)>0)glow(sx,sy,9,'rgba(255,60,80,.8)')}
   for(const d of S.D){ctx.save();ctx.translate(d.x,d.y);ctx.rotate(d.rot);ctx.globalAlpha=Math.min(1,d.t);ctx.fillStyle=['','','#ff9a3c','#ffd84a','#ff4d6d','#7fe6ff'][d.lv];rr(ctx,-1.4,-1,2.8,2,.5);ctx.fill();ctx.strokeStyle='#cbd5e1';ctx.lineWidth=.3;ctx.stroke();ctx.restore();ctx.globalAlpha=1;glow(d.x,d.y,3,'rgba(255,170,70,.8)')}
-  const boss=S.E.find(e=>e.k==='M');if(boss){ctx.fillStyle='rgba(15,18,45,.85)';rr(ctx,96,6,78,4,2);ctx.fill();const bg=ctx.createLinearGradient(96,0,174,0);bg.addColorStop(0,boss.fin?'#ff2d55':'#8b5cf6');bg.addColorStop(1,boss.fin?'#ffb020':'#ec4899');ctx.fillStyle=bg;rr(ctx,96.5,6.5,Math.max(1,77*boss.hp/boss.mhp),3,1.5);ctx.fill()}
+  const boss=S.E.find(e=>e.k==='M');if(boss){ctx.fillStyle='rgba(15,18,45,.85)';rr(ctx,8,1.6,164,3.4,1.7);ctx.fill();const bg=ctx.createLinearGradient(8,0,172,0);bg.addColorStop(0,boss.fin?'#ff2d55':'#8b5cf6');bg.addColorStop(1,boss.fin?'#ffb020':'#ec4899');ctx.fillStyle=bg;rr(ctx,8.4,2,Math.max(1,163*boss.hp/boss.mhp),2.6,1.3);ctx.fill()}
   if(S.blast>0){const k=1-S.blast/.7;ctx.globalCompositeOperation='lighter';ctx.strokeStyle=`rgba(255,200,120,${S.blast*1.2})`;ctx.lineWidth=3*(1-k)+.5;ctx.beginPath();ctx.arc(CX,CY,RA+k*230,0,TAU);ctx.stroke();ctx.strokeStyle=`rgba(255,255,240,${S.blast})`;ctx.lineWidth=.8;ctx.beginPath();ctx.arc(CX,CY,RA+k*200,0,TAU);ctx.stroke();ctx.globalCompositeOperation='source-over';
     if(S.blast>.5){ctx.fillStyle=`rgba(255,240,210,${(S.blast-.5)*2})`;ctx.fillRect(-10,-10,W+20,H+20)}}
   if(S.flash>0){ctx.setTransform(SC,0,0,SC,0,0);const vg=ctx.createRadialGradient(CX,CY,40,CX,CY,170);vg.addColorStop(0,'rgba(255,40,70,0)');vg.addColorStop(1,`rgba(255,40,70,${S.flash*1.6})`);ctx.fillStyle=vg;ctx.fillRect(0,0,W,H)}
@@ -637,14 +687,14 @@ function drawEnd(t){if(!EBG)return;const c=ec2;c.setTransform(1,0,0,1,0,0);c.cle
   [[25,1612],[48,1612],[71,1612],[782,1612],[805,1612],[828,1612]].forEach(([x,y],i)=>{const on=Math.sin(t*3-i*.9)>.2;eglow(c,x,y,on?22:10,'90,230,255',on?.75:.25)});
   for(const d of edust){const y=((d.y-t*(6+d.z*10))%IH+IH)%IH,x=d.x+Math.sin(t*.35+d.p)*14,a=(.08+.22*d.z)*(.6+.4*Math.sin(t*.8+d.p));eglow(c,x,y,2+d.z*5,'255,240,215',a)}
   c.globalCompositeOperation='source-over'}
-function hud(){{const p=S?S.bomb:0,bt=$('bomb');$('bring').setAttribute('stroke-dasharray',`${(220*p/100).toFixed(1)} 220`);$('bpct').textContent=p>=100?'발사!':Math.floor(p)+'%';const rd=p>=100&&S&&!S.dead;bt.classList.toggle('ready',rd);bt.disabled=!rd;
+function hud(){{const p=S?S.bomb:0,bt=$('bomb');$('bring').setAttribute('stroke-dasharray',`${(220*p/100).toFixed(1)} 220`);$('bpct').textContent=p>=100?T('fire'):Math.floor(p)+'%';const rd=p>=100&&S&&!S.dead;bt.classList.toggle('ready',rd);bt.disabled=!rd;
   $('dsup').innerHTML=S?S.U.filter(u=>u.r<RO+6).map(u=>`<circle cx="${(19*Math.cos(u.a)).toFixed(1)}" cy="${(19*Math.sin(u.a)).toFixed(1)}" r="${u.w>0?2.6:3.4}" fill="rgb(${SUPR[u.k]})" stroke="#fff" stroke-width=".6"/>`).join(''):''}$('sweep').setAttribute('transform',`rotate(${(-demoT*140)%360})`);$('wheel').setAttribute('transform',`rotate(${(wheelRot*180/Math.PI).toFixed(1)})`);$('dsat').setAttribute('transform',`rotate(${((S?S.a:-Math.PI/2)*180/Math.PI).toFixed(1)})`);if(!S){$('hpb').style.width='100%';$('enb').style.width='100%';$('score').textContent=String(Math.max(best.wave,best.endless));$('info').textContent='BEST';return}
   $('hpb').style.width=S.hp+'%';$('hpb').style.background=S.hp<30?'var(--red)':'var(--hp)';
   $('enb').style.width=S.en+'%';$('enb').style.background=S.en<20?'var(--red)':'var(--en)';
   $('score').textContent=S.score.toLocaleString('en-US');
   const mm=Math.floor(S.t/60),ss=String(Math.floor(S.t%60)).padStart(2,'0');
   $('info').textContent=S.mode==='wave'?`${S.wave}/${MAXW} ${S.boss?'BOSS':S.brk>0?'--':Math.ceil(30-S.wt)+'s'}`:`${mm}:${ss}`;
-  $('buff').innerHTML=S.dead?'':`<b>Lv.${S.wl} ${GNAME[S.wl]}</b> <span class="gd">${[1,2,3,4,5].map(i=>`<i class="${i<=S.wl?'on':''}"></i>`).join('')}</span><span class="ld${S.load>75?' hot':''}${S.wl<2?' off':''}"><small>부하</small><span><i style="width:${S.load.toFixed(0)}%"></i></span></span>${S.sh>0?`<em>보호막 ${Math.ceil(S.sh)}초</em>`:''}`}
+  $('buff').innerHTML=S.dead?'':`<b>Lv.${S.wl} ${GNAME[S.wl]}</b> <span class="gd">${[1,2,3,4,5].map(i=>`<i class="${i<=S.wl?'on':''}"></i>`).join('')}</span><span class="ld${S.load>75?' hot':''}${S.wl<2?' off':''}"><small>${T('load')}</small><span><i style="width:${S.load.toFixed(0)}%"></i></span></span>${S.sh>0?`<em>${T('shield',Math.ceil(S.sh))}</em>`:''}`}
 
 function fit(){const st=$('stage'),r=st.getBoundingClientRect();if(r.width<10||r.height<10)return;const dpr=Math.min(2.5,window.devicePixelRatio||1),k=r.width/W;
   cv.style.width=r.width+'px';cv.style.height=r.height+'px';cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr);SC=cv.width/W;
@@ -657,7 +707,7 @@ let errN=0;
 function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now;demoT+=dt;
   try{if(!endEl.hidden){drawEnd(demoT)}else{if(S&&!paused)update(dt);draw(demoT);hud()}}catch(err){errN++;console.error(err);ctx.setTransform(1,0,0,1,0,0);ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;
     if(S&&errN>30&&!S.dead){S.E=S.E.filter(e=>isFinite(e.x)&&isFinite(e.y));errN=0}}}
-applyCfg();title();fit();requestAnimationFrame(loop);
+applyLang();applyCfg();title();fit();requestAnimationFrame(loop);
 }
 </script>
 </body>
