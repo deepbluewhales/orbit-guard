@@ -119,11 +119,12 @@ button:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
     <g id="sweep"><path d="M0 0L20 0A20 20 0 0 0 14.1 -14.1Z" fill="#7fe6ff" fill-opacity=".2"/><path d="M0 0L20 0" stroke="#7fe6ff" stroke-opacity=".7" stroke-width=".8"/></g>
     <circle r="6" fill="url(#gEarth)"/><path d="M-3 -2.5q2 -1.5 3.5 .5t-1 2.5z" fill="#4cc26a" opacity=".85"/>
     <circle r="7.5" fill="none" stroke="#7fc8ff" stroke-opacity=".45" stroke-width="1"/>
-    <g id="dsat"><circle cx="15" r="5" fill="#ffd84a" fill-opacity=".18"/><rect x="13" y="-2" width="4" height="4" rx=".6" fill="url(#gGold)"/><rect x="14" y="-6.2" width="2" height="3.6" fill="#3b82f6"/><rect x="14" y="2.6" width="2" height="3.6" fill="#3b82f6"/></g>
+    <g id="dsup"></g><g id="dsat"><circle cx="15" r="5" fill="#ffd84a" fill-opacity=".18"/><rect x="13" y="-2" width="4" height="4" rx=".6" fill="url(#gGold)"/><rect x="14" y="-6.2" width="2" height="3.6" fill="#3b82f6"/><rect x="14" y="2.6" width="2" height="3.6" fill="#3b82f6"/></g>
     <ellipse cx="-7" cy="-11" rx="11" ry="4.5" fill="#ffffff" fill-opacity=".1" transform="rotate(-25 -7 -11)"/>
   </svg>
   <small>조종대를 돌려 조종 · 누르는 동안 자동 발사</small>
   <button id="gear" aria-label="감도 설정"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#c8cff0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+  <button id="bomb" aria-label="집중포화" disabled><svg viewBox="0 0 64 64" width="64" height="64"><circle cx="32" cy="32" r="28" fill="none" stroke="#2a3366" stroke-width="5"/><circle id="bring" cx="32" cy="32" r="28" fill="none" stroke="#ff9a3c" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 176" transform="rotate(-90 32 32)"/><path d="M32 15l4 10 11-3-7 9 9 6-11 1 1 11-7-8-7 8 1-11-11-1 9-6-7-9 11 3z" fill="currentColor"/></svg><span id="bpct" class="px">0%</span></button>
   <div id="setp" hidden><b>조종 감도</b><p>조종대를 돌린 만큼 위성이 도는 정도</p><div class="seg"><button data-sens="1">낮음</button><button data-sens="2">보통</button><button data-sens="3">높음</button></div></div>
 </div>
 
@@ -132,9 +133,17 @@ button:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
 <style>
 #pad{position:absolute;left:0;right:0;bottom:0;height:190px;z-index:2;background:linear-gradient(to top,rgba(5,8,23,.88) 35%,rgba(5,8,23,0));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--mut);touch-action:none;cursor:grab}
 #pad small{font-size:11px;text-align:center;opacity:.8;padding-bottom:4px}
-#gear{position:absolute;right:12px;bottom:28px;width:44px;height:44px;border-radius:50%;background:rgba(21,28,63,.88);border:2px solid #34407a;display:grid;place-items:center}
+#gear{position:absolute;left:12px;bottom:28px;width:44px;height:44px;border-radius:50%;background:rgba(21,28,63,.88);border:2px solid #34407a;display:grid;place-items:center}
 #gear:active{transform:scale(.94)}
-#setp{position:absolute;right:10px;bottom:80px;width:min(240px,calc(100% - 20px));background:#0b1026f4;border:2px solid #34407a;border-radius:12px;padding:12px;text-align:left;cursor:default}
+#bomb{position:absolute;right:8px;bottom:14px;width:70px;height:84px;background:none;display:flex;flex-direction:column;align-items:center;gap:0;color:#5e678f;padding:0}
+#bomb svg{border-radius:50%;background:rgba(21,28,63,.88)}
+#bomb span{font-size:11px;color:var(--mut);margin-top:2px}
+#bomb.ready{color:#ffd84a;animation:bpulse 1s ease-in-out infinite}
+#bomb.ready span{color:#ffd84a}
+#bomb.ready svg{background:rgba(120,40,10,.9);box-shadow:0 0 18px #ff9a3c,0 0 4px #ffd84a}
+#bomb.ready:active{transform:scale(.92)}
+@keyframes bpulse{50%{transform:scale(1.07)}}
+#setp{position:absolute;left:10px;bottom:80px;width:min(240px,calc(100% - 20px));background:#0b1026f4;border:2px solid #34407a;border-radius:12px;padding:12px;text-align:left;cursor:default}
 #setp[hidden]{display:none}#setp b{font-size:15px;color:var(--ink)}#setp p{margin:2px 0 10px;font-size:12px;color:var(--mut)}
 #dial{width:158px;height:158px;opacity:.85;transition:opacity .15s;overflow:visible}
 #pad.on #dial{opacity:1}
@@ -178,11 +187,11 @@ function title(){
   ov.innerHTML=`<div class="card"><div class="logo px">ORBIT<br>GUARDIAN</div><p class="sub">360° 지구 지키기</p>
   <button class="big" data-act="wave">웨이브 모드</button><p class="note">30초마다 웨이브 · 최고 <span class="px">${best.wave}</span></p>
   <button class="big alt" data-act="endless">무한 모드</button><p class="note">점점 빨라져요 · 최고 <span class="px">${best.endless}</span></p>
-  <ul class="how"><li>흰 유성은 피하기만 (대기권에서 타요)</li><li>회색 운석·혜성·UFO는 발사로 격추</li><li>위성이 맞거나 지구가 맞으면 위성 에너지 감소</li><li>노란 햇빛 구역에서 위성 에너지 회복</li><li>지구나 위성 중 하나라도 0이 되면 끝</li><li>지구에서 오르는 보급품을 위성으로 받기</li><li>웨이브마다 새 위협 등장 · 5웨이브마다 모선</li></ul></div>`;
+  <ul class="how"><li>흰 유성은 피하기만 (대기권에서 타요)</li><li>회색 운석·혜성·UFO는 발사로 격추</li><li>위성이 맞거나 지구가 맞으면 위성 에너지 감소</li><li>노란 햇빛 구역에서 위성 에너지 회복</li><li>지구나 위성 중 하나라도 0이 되면 끝</li><li>지구에서 오르는 보급품을 위성으로 받기</li><li>격추·햇빛·시간으로 집중포화 게이지를 모아 오른쪽 버튼으로 발사</li><li>웨이브마다 새 위협 등장 · 5웨이브마다 모선</li></ul></div>`;
   ov.hidden=false;
 }
 function start(mode){
-  S={mode,t:0,wave:1,wt:0,brk:0,hp:100,en:100,a:-Math.PI/2,wl:1,cd:0,sh:0,score:0,kills:0,E:[],B:[],P:[],R:[],mf:0,U:[],L:[],sun:rnd(0,TAU),sp:1.2,su:3.5,uf:14,bt:120,rt:8,boss:0,rain:null,seen:{},shake:0,flash:0,hurt:0,low:0,dead:0,shown:0};
+  S={mode,t:0,wave:1,wt:0,brk:0,hp:100,en:100,a:-Math.PI/2,wl:1,cd:0,sh:0,score:0,kills:0,bomb:0,blast:0,E:[],B:[],P:[],R:[],mf:0,U:[],L:[],sun:rnd(0,TAU),sp:1.2,su:3.5,uf:14,bt:120,rt:8,boss:0,rain:null,seen:{},shake:0,flash:0,hurt:0,low:0,dead:0,shown:0};
   paused=false;ov.hidden=true;toast(mode==='wave'?'WAVE 1':'무한 모드 시작');
 }
 function pause(){if(!S||S.dead)return;paused=true;ov.innerHTML=`<div class="card"><div class="ttl px" style="color:var(--en)">PAUSE</div><button class="big" data-act="resume">계속하기</button><button class="big alt" data-act="menu">메뉴로</button></div>`;ov.hidden=false}
@@ -228,7 +237,7 @@ function tMove(e){if(e.pointerId!==touch.id)return;e.preventDefault();
 function tUp(e){if(e.pointerId!==touch.id)return;touch.id=null;fing.hidden=true;padEl.classList.remove('on')}
 for(const el of[$('stage'),$('pad')]){el.addEventListener('pointerdown',tDown);el.addEventListener('pointermove',tMove);el.addEventListener('pointerup',tUp);el.addEventListener('pointercancel',tUp);el.addEventListener('lostpointercapture',tUp)}
 const KM={ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r',Space:'f',ArrowUp:'f',KeyJ:'f'};
-addEventListener('keydown',e=>{if(KM[e.code]){keys[KM[e.code]]=1;e.preventDefault()}if(e.code==='KeyP')$('pz').click()});
+addEventListener('keydown',e=>{if(KM[e.code]){keys[KM[e.code]]=1;e.preventDefault()}if(e.code==='KeyP')$('pz').click();if(e.code==='KeyB')useBomb()});
 addEventListener('keyup',e=>{if(KM[e.code])keys[KM[e.code]]=0});
 
 const D=()=>S.mode==='wave'?S.wave:1+S.t/25;
@@ -266,12 +275,20 @@ function die(cause){if(S.dead)return;S.dead=.001;S.cause=cause;S.E=[];S.U=[];buz
   if(cause==='earth'){boom(CX,CY,'#ff9a3c',60);boom(CX,CY,'#4cc26a',30);boom(CX,CY,'#2f6fd6',40)}
   else{const[sx,sy]=satXY();boom(sx,sy,'#ffffff',40);boom(sx,sy,'#3a8bff',25);boom(sx,sy,'#ff9a3c',25)}}
 const PTS={s:10,b:50,c:80,u:150,d:30,k:40,a:120,M:2000},KC={u:'#9be15d',c:'#7fe6ff',k:'#ff4d6d',d:'#9fb0c8',a:'#a0a7b8',M:'#8b5cf6'};
-function kill(e){e.dead=1;S.kills++;S.score+=PTS[e.k];
+const BCH={s:1,b:3,c:3,u:8,d:2,k:2,a:6,M:0};
+function kill(e,byBomb){e.dead=1;S.kills++;S.score+=PTS[e.k];if(!byBomb)addBomb(BCH[e.k]);
   boom(e.x,e.y,KC[e.k]||'#c9ccd3',e.k==='s'?5:e.k==='M'?60:12);
   if(e.k==='b')for(const o of[-.07,.07])S.E.push({k:'s',a:e.a+o,r:e.r,v:rnd(10,14),hp:1,s:1.5,da:o*1.5});
   if(e.k==='a')for(const o of[-.06,.06])S.E.push({k:'b',a:e.a+o,r:e.r,v:rnd(6,9),hp:2,s:4,hf:0});
   if(e.k==='M'){S.boss=0;S.shake=.6;banner('#8b5cf6','모선 격파! +2000','보급품이 올라와요');
     S.U.push({a:e.a,r:RE+1,w:.8,k:'w'},{a:e.a+Math.PI,r:RE+1,w:.8,k:'h'})}}
+function addBomb(n){if(!S||S.dead)return;const was=S.bomb>=100;S.bomb=Math.min(100,S.bomb+n);if(!was&&S.bomb>=100)banner('#ff9a3c','집중포화 준비 완료!','오른쪽 버튼을 눌러 발사')}
+const onScr=e=>!e.dead&&e.x>=-4&&e.x<=W+4&&e.y>=-4&&e.y<=H+4;
+function useBomb(){if(!S||S.dead||paused||S.bomb<100)return;if(!S.E.some(onScr)){toast('화면에 위협이 없어요 · 아껴둘게요');return}S.bomb=0;S.blast=.7;S.shake=.5;S.flash=0;buzz([30,40,60]);
+  let n=0;for(const e of S.E){if(e.dead||e.x<-4||e.x>W+4||e.y<-4||e.y>H+4)continue;n++;e.hp-=3;e.hf=.25;
+    if(e.hp<=0)kill(e,true);else boom(e.x,e.y,'#ffd84a',10)}
+  S.E=S.E.filter(e=>!e.dead);banner('#ff9a3c','집중포화!',`위협 ${n}개에 3씩 피해`)}
+$('bomb').addEventListener('click',e=>{e.stopPropagation();useBomb()});
 function laser(e,dm){const guard=S.sh>0?RS:RA,x2=CX+Math.cos(e.a)*guard,y2=CY+Math.sin(e.a)*guard;S.L.push({x1:e.x,y1:e.y,x2,y2,t:.25});
   if(S.sh>0)boom(x2,y2,'#7fe6ff',5);else{hurtEarth(dm);burn(x2,y2)}}
 
@@ -287,13 +304,14 @@ function update(dt){
   if(dir!==S.hd){S.hd=dir;S.ht=0}
   if(dir){S.ht+=dt;const sp=Math.min(2.6,.35+S.ht*3);S.a=(S.a+dir*sp*dt+TAU)%TAU}
   S.inSun=Math.abs(adiff(S.a,S.sun))<.6;if(S.inSun)S.en=Math.min(100,S.en+14*dt);
+  addBomb((S.inSun?2.2:.8)*dt);if(S.blast>0)S.blast-=dt;
   S.cd-=dt;if((keys.f||touch.id!==null)&&S.cd<=0)fire();
   if(S.sh>0)S.sh-=dt;
   if(S.brk<=0){S.sp-=dt;if(S.sp<=0){S.sp=Math.max(.38,1.6-d*.1)*rnd(.7,1.3)*(S.boss?1.8:1);spawn(d)}
     if(d>=3){S.uf-=dt;if(S.uf<=0){S.uf=Math.max(7,18-d)*(S.boss?2:1);spawnU(d)}}
     if(d>=7&&!S.rain){S.rt-=dt;if(S.rt<=0){S.rt=rnd(22,30);S.rain={a:rnd(0,TAU),warn:2.2,left:12,tick:0};banner('#ff4d6d','유성우 경보','빨간 표시 방향에서 쏟아져요')}}}
   if(S.rain){const R=S.rain;if(R.warn>0)R.warn-=dt;else{R.tick-=dt;if(R.tick<=0){R.tick=.16;S.E.push({k:'s',a:R.a+rnd(-.28,.28),r:RSP,v:rnd(20,26),hp:1,s:1.5});if(--R.left<=0)S.rain=null}}}
-  S.su-=dt;if(S.su<=0){S.su=rnd(6,9);S.U.push({a:rnd(0,TAU),r:RE+1,w:1.4,k:pickSup()})}
+  S.su-=dt;if(S.su<=0){S.su=rnd(6,9);S.U.push({a:rnd(0,TAU),r:RE+1,w:2.8,w0:2.8,k:pickSup()})}
   const[sx,sy]=satXY(),guard=S.sh>0?RS:RA;
   for(const e of S.E){
     if(e.k==='u'||e.k==='M'){const orb=e.k==='M'?74:76;
@@ -309,7 +327,7 @@ function update(dt){
   for(const b of S.B){b.x+=b.vx*dt;b.y+=b.vy*dt;if(Math.hypot(b.x-CX,b.y-CY)>RSP){b.dead=1;continue}
     for(const e of S.E){if(!e.dead&&Math.hypot(e.x-b.x,e.y-b.y)<e.s+2){b.dead=1;e.hp-=b.dmg;e.hf=.08;if(e.hp<=0)kill(e);else boom(b.x,b.y,'#ffd84a',3);break}}}
   for(const u of S.U){if(u.w>0){u.w-=dt;continue}u.r+=24*dt;
-    if(Math.abs(adiff(u.a,S.a))*RO<7&&Math.abs(u.r-RO)<6){u.dead=1;applySup(u.k);boom(sx,sy,SUPC[u.k],10)}
+    if(Math.abs(adiff(u.a,S.a))*RO<9&&Math.abs(u.r-RO)<7){u.dead=1;applySup(u.k);boom(sx,sy,SUPC[u.k],10)}
     else if(u.r>RSP-50){u.dead=1;toast('보급품이 우주로 날아갔어요')}}
   S.E=S.E.filter(e=>!e.dead);S.B=S.B.filter(b=>!b.dead);S.U=S.U.filter(u=>!u.dead);
   for(const l of S.L)l.t-=dt;S.L=S.L.filter(l=>l.t>0);fx(dt);
@@ -464,7 +482,12 @@ function draw(t){
   if(S.sh>0&&(S.sh>3||Math.sin(t*20)>0)){const sg=ctx.createRadialGradient(CX,CY,RS-5,CX,CY,RS+3);sg.addColorStop(0,'rgba(120,230,255,0)');sg.addColorStop(.75,'rgba(120,230,255,.28)');sg.addColorStop(1,'rgba(120,230,255,0)');
     ctx.fillStyle=sg;ctx.beginPath();ctx.arc(CX,CY,RS+3,0,TAU);ctx.fill();ctx.setLineDash([3.5,1.5]);ctx.lineDashOffset=t*6;ctx.strokeStyle='rgba(170,240,255,.85)';ctx.lineWidth=.7;ctx.beginPath();ctx.arc(CX,CY,RS,0,TAU);ctx.stroke();ctx.setLineDash([])}
   for(const u of S.U){const x=CX+Math.cos(u.a)*u.r,y=CY+Math.sin(u.a)*u.r,c=SUPR[u.k];
-    if(u.w>0){const b=.5+.5*Math.sin(t*14);glow(x,y,3+b*4,`rgba(${c},.9)`);bracket(CX+Math.cos(u.a)*RO,CY+Math.sin(u.a)*RO,4.5,c,.35+b*.6);continue}
+    const ox=Math.cos(u.a),oy=Math.sin(u.a),tx=CX+ox*RO,ty=CY+oy*RO,b=.5+.5*Math.sin(t*10);
+    if(u.r<RO+6){ctx.setLineDash([1.5,2]);ctx.lineDashOffset=-t*8;ctx.strokeStyle=`rgba(${c},${.35+b*.3})`;ctx.lineWidth=.6;ctx.beginPath();ctx.moveTo(CX+ox*(RE+2),CY+oy*(RE+2));ctx.lineTo(tx-ox*6,ty-oy*6);ctx.stroke();ctx.setLineDash([]);
+      glow(tx,ty,9+b*3,`rgba(${c},.35)`);ctx.strokeStyle=`rgba(${c},.9)`;ctx.lineWidth=.8;ctx.beginPath();ctx.arc(tx,ty,5.5,0,TAU);ctx.stroke();
+      if(u.w>0){ctx.strokeStyle=`rgba(${c},1)`;ctx.lineWidth=1.6;ctx.beginPath();ctx.arc(tx,ty,7.2,-Math.PI/2,-Math.PI/2+TAU*(u.w/u.w0));ctx.stroke()}
+      bracket(tx,ty,8.5,c,.5+b*.5);ctx.fillStyle=`rgb(${c})`;ctx.beginPath();ctx.arc(tx,ty,1.6,0,TAU);ctx.fill()}
+    if(u.w>0){glow(x,y,3+b*4,`rgba(${c},.9)`);continue}
     glow(x,y,8,`rgba(${c},.55)`);glow(x-Math.cos(u.a)*4.5,y-Math.sin(u.a)*4.5,2.6+Math.random(),'rgba(255,170,70,.9)');put(CAP[u.k],x,y,u.a+Math.PI/2,.9)}
   const[sx,sy]=satXY();
   for(const e of S.E){const mg=e.k==='M'?18:4;if(e.x<-mg||e.x>W+mg||e.y<-mg||e.y>VB+mg){edgeMark(e,t);continue}
@@ -498,10 +521,13 @@ function draw(t){
     if(S.mf>0)glow(sx+ox*5,sy+oy*5,4,'rgba(255,240,190,1)');
     if(S.hurt>0&&Math.sin(t*40)>0)glow(sx,sy,9,'rgba(255,60,80,.8)')}
   const boss=S.E.find(e=>e.k==='M');if(boss){ctx.fillStyle='rgba(15,18,45,.85)';rr(ctx,30,4,120,4,2);ctx.fill();const bg=ctx.createLinearGradient(30,0,150,0);bg.addColorStop(0,'#8b5cf6');bg.addColorStop(1,'#ec4899');ctx.fillStyle=bg;rr(ctx,30.5,4.5,Math.max(1,119*boss.hp/boss.mhp),3,1.5);ctx.fill()}
+  if(S.blast>0){const k=1-S.blast/.7;ctx.globalCompositeOperation='lighter';ctx.strokeStyle=`rgba(255,200,120,${S.blast*1.2})`;ctx.lineWidth=3*(1-k)+.5;ctx.beginPath();ctx.arc(CX,CY,RA+k*230,0,TAU);ctx.stroke();ctx.strokeStyle=`rgba(255,255,240,${S.blast})`;ctx.lineWidth=.8;ctx.beginPath();ctx.arc(CX,CY,RA+k*200,0,TAU);ctx.stroke();ctx.globalCompositeOperation='source-over';
+    if(S.blast>.5){ctx.fillStyle=`rgba(255,240,210,${(S.blast-.5)*2})`;ctx.fillRect(-10,-10,W+20,H+20)}}
   if(S.flash>0){ctx.setTransform(SC,0,0,SC,0,0);const vg=ctx.createRadialGradient(CX,CY,40,CX,CY,170);vg.addColorStop(0,'rgba(255,40,70,0)');vg.addColorStop(1,`rgba(255,40,70,${S.flash*1.6})`);ctx.fillStyle=vg;ctx.fillRect(0,0,W,H)}
 }
 
-function hud(){$('sweep').setAttribute('transform',`rotate(${(-demoT*140)%360})`);$('wheel').setAttribute('transform',`rotate(${(wheelRot*180/Math.PI).toFixed(1)})`);$('dsat').setAttribute('transform',`rotate(${((S?S.a:-Math.PI/2)*180/Math.PI).toFixed(1)})`);if(!S){$('hpb').style.width='100%';$('enb').style.width='100%';$('score').textContent=String(Math.max(best.wave,best.endless));$('info').textContent='BEST';return}
+function hud(){{const p=S?S.bomb:0,bt=$('bomb');$('bring').setAttribute('stroke-dasharray',`${(176*p/100).toFixed(1)} 176`);$('bpct').textContent=p>=100?'발사!':Math.floor(p)+'%';const rd=p>=100&&S&&!S.dead;bt.classList.toggle('ready',rd);bt.disabled=!rd;
+  $('dsup').innerHTML=S?S.U.filter(u=>u.r<RO+6).map(u=>`<circle cx="${(19*Math.cos(u.a)).toFixed(1)}" cy="${(19*Math.sin(u.a)).toFixed(1)}" r="${u.w>0?2.6:3.4}" fill="rgb(${SUPR[u.k]})" stroke="#fff" stroke-width=".6"/>`).join(''):''}$('sweep').setAttribute('transform',`rotate(${(-demoT*140)%360})`);$('wheel').setAttribute('transform',`rotate(${(wheelRot*180/Math.PI).toFixed(1)})`);$('dsat').setAttribute('transform',`rotate(${((S?S.a:-Math.PI/2)*180/Math.PI).toFixed(1)})`);if(!S){$('hpb').style.width='100%';$('enb').style.width='100%';$('score').textContent=String(Math.max(best.wave,best.endless));$('info').textContent='BEST';return}
   $('hpb').style.width=S.hp+'%';$('hpb').style.background=S.hp<30?'var(--red)':'var(--hp)';
   $('enb').style.width=S.en+'%';$('enb').style.background=S.en<20?'var(--red)':'var(--en)';
   $('score').textContent=S.score.toLocaleString('en-US');
