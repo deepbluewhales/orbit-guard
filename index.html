@@ -47,7 +47,8 @@ button:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
 #pick.on{opacity:1;transform:translate(-50%,0) scale(1)}
 #pick i{width:16px;height:16px;flex:none;box-shadow:inset 0 0 0 2px #fff8}
 #pick b{font-size:16px}#pick span{font-size:13px;color:#c8cff0}
-#buff{position:absolute;left:12px;top:12px;font-size:14px;color:#e8ecff;pointer-events:none;display:flex;align-items:center;gap:8px;flex-wrap:wrap;text-shadow:0 1px 3px #000}#buff b{font-weight:500}.gd{display:flex;gap:4px}.gd i{width:6px;height:6px;border-radius:50%;background:#34407a}.gd i.on{background:#7fe6ff;box-shadow:0 0 6px #7fe6ff}#buff em{font-style:normal;font-size:12px;color:#7fe6ff;width:100%}
+#buff{position:absolute;left:12px;top:12px;font-size:14px;color:#e8ecff;pointer-events:none;display:flex;align-items:center;gap:8px;flex-wrap:wrap;text-shadow:0 1px 3px #000}#buff b{font-weight:500}.gd{display:flex;gap:4px}.gd i{width:6px;height:6px;border-radius:50%;background:#34407a}.gd i.on{background:#7fe6ff;box-shadow:0 0 6px #7fe6ff}#buff .ld{display:flex;align-items:center;gap:5px}#buff .ld small{font-size:11px;color:#ffcf6b}#buff .ld>span{width:56px;height:6px;border-radius:3px;background:#1d2550;overflow:hidden;box-shadow:inset 0 0 0 1px #34407a}#buff .ld i{display:block;height:100%;background:linear-gradient(90deg,#ffd84a,#ff9a3c 60%,#ff4d6d)}#buff .ld.hot small{color:#ff4d6d;animation:lblink .5s steps(2) infinite}#buff .ld.off{opacity:.35}@keyframes lblink{50%{opacity:.3}}
+#buff em{font-style:normal;font-size:12px;color:#7fe6ff;width:100%}
 .set{display:flex;align-items:center;gap:10px;margin-top:12px;text-align:left}.set>span{width:2.6em;font-size:13px;color:var(--mut)}
 .seg{flex:1;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px}
 .seg button{min-height:40px;background:#0b1026;border:2px solid #2f3a6e;font-size:14px}.seg button.sel{background:#2f3a6e;border-color:var(--cy);color:#fff}
@@ -187,11 +188,11 @@ function title(){
   ov.innerHTML=`<div class="card"><div class="logo px">ORBIT<br>GUARDIAN</div><p class="sub">360° 지구 지키기</p>
   <button class="big" data-act="wave">웨이브 모드</button><p class="note">30초마다 웨이브 · 최고 <span class="px">${best.wave}</span></p>
   <button class="big alt" data-act="endless">무한 모드</button><p class="note">점점 빨라져요 · 최고 <span class="px">${best.endless}</span></p>
-  <ul class="how"><li>흰 유성은 피하기만 (대기권에서 타요)</li><li>회색 운석·혜성·UFO는 발사로 격추</li><li>위성이 맞거나 지구가 맞으면 위성 에너지 감소</li><li>노란 햇빛 구역에서 위성 에너지 회복</li><li>지구나 위성 중 하나라도 0이 되면 끝</li><li>지구에서 오르는 보급품을 위성으로 받기</li><li>격추·햇빛·시간으로 광역 폭탄 게이지를 모아 오른쪽 아래 버튼으로 발사</li><li>웨이브마다 새 위협 등장 · 5웨이브마다 모선</li></ul></div>`;
+  <ul class="how"><li>흰 유성은 피하기만 (대기권에서 타요)</li><li>회색 운석·혜성·UFO는 발사로 격추</li><li>위성이 맞거나 지구가 맞으면 위성 에너지 감소</li><li>노란 햇빛 구역에서 위성 에너지 회복</li><li>지구나 위성 중 하나라도 0이 되면 끝</li><li>지구에서 오르는 보급품을 위성으로 받기</li><li>무기가 오르면 위성에 부품이 붙어요. 시간이 지나거나 맞으면 부하가 쌓이고, 100%면 부품이 떨어져 한 단계 하락</li><li>격추·햇빛·시간으로 광역 폭탄 게이지를 모아 오른쪽 아래 버튼으로 발사</li><li>웨이브마다 새 위협 등장 · 5웨이브마다 모선</li></ul></div>`;
   ov.hidden=false;
 }
 function start(mode){
-  S={mode,t:0,wave:1,wt:0,brk:0,hp:100,en:100,a:-Math.PI/2,wl:1,cd:0,sh:0,score:0,kills:0,bomb:0,blast:0,E:[],B:[],P:[],R:[],mf:0,U:[],L:[],sun:rnd(0,TAU),sp:1.2,su:3.5,uf:14,bt:120,rt:8,boss:0,rain:null,seen:{},shake:0,flash:0,hurt:0,low:0,dead:0,shown:0};
+  S={mode,t:0,wave:1,wt:0,brk:0,hp:100,en:100,a:-Math.PI/2,wl:1,cd:0,sh:0,score:0,kills:0,bomb:0,blast:0,load:0,D:[],E:[],B:[],P:[],R:[],mf:0,U:[],L:[],sun:rnd(0,TAU),sp:1.2,su:3.5,uf:14,bt:120,rt:8,boss:0,rain:null,seen:{},shake:0,flash:0,hurt:0,low:0,dead:0,shown:0};
   paused=false;ov.hidden=true;toast(mode==='wave'?'WAVE 1':'무한 모드 시작');
 }
 function pause(){if(!S||S.dead)return;paused=true;ov.innerHTML=`<div class="card"><div class="ttl px" style="color:var(--en)">PAUSE</div><button class="big" data-act="resume">계속하기</button><button class="big alt" data-act="menu">메뉴로</button></div>`;ov.hidden=false}
@@ -304,7 +305,7 @@ function update(dt){
   if(dir!==S.hd){S.hd=dir;S.ht=0}
   if(dir){S.ht+=dt;const sp=Math.min(2.6,.35+S.ht*3);S.a=(S.a+dir*sp*dt+TAU)%TAU}
   S.inSun=Math.abs(adiff(S.a,S.sun))<.38;if(S.inSun)S.en=Math.min(100,S.en+18*dt);
-  addBomb((S.inSun?2.2:.8)*dt);if(S.blast>0)S.blast-=dt;
+  addBomb((S.inSun?2.2:.8)*dt);if(S.wl>1)addLoad(LR[S.wl]*dt);if(S.blast>0)S.blast-=dt;
   S.cd-=dt;if((keys.f||touch.id!==null)&&S.cd<=0)fire();
   if(S.sh>0)S.sh-=dt;
   if(S.brk<=0){S.sp-=dt;if(S.sp<=0){S.sp=Math.max(.38,1.6-d*.1)*rnd(.7,1.3)*(S.boss?1.8:1);spawn(d)}
@@ -322,7 +323,7 @@ function update(dt){
     else{e.r-=e.v*dt;if(e.da)e.a+=e.da*dt}
     if(e.k!=='k'){e.x=CX+Math.cos(e.a)*e.r;e.y=CY+Math.sin(e.a)*e.r}if(e.hf>0)e.hf-=dt;
     if(e.k==='u'||e.k==='M')continue;
-    if(Math.hypot(e.x-sx,e.y-sy)<e.s+3.5){e.dead=1;hurtSat({s:10,b:20,c:18,d:12,k:18,a:30}[e.k]);S.hurt=.4;S.shake=.2;boom(e.x,e.y,'#ffffff',8);buzz(25);toast('위성 피격!')}
+    if(Math.hypot(e.x-sx,e.y-sy)<e.s+3.5){e.dead=1;hurtSat({s:10,b:20,c:18,d:12,k:18,a:30}[e.k]);addLoad(LH[e.k],1);S.hurt=.4;S.shake=.2;boom(e.x,e.y,'#ffffff',8);buzz(25);toast('위성 피격!')}
     else if(e.r<=guard){e.dead=1;if(S.sh>0)boom(e.x,e.y,'#7fe6ff',6);else if(e.k==='s')burn(e.x,e.y);else{hurtEarth({b:12,c:18,d:3,k:6,a:25}[e.k]);boom(e.x,e.y,'#ff9a3c',14)}}}
   for(const b of S.B){b.x+=b.vx*dt;b.y+=b.vy*dt;if(Math.hypot(b.x-CX,b.y-CY)>RSP){b.dead=1;continue}
     for(const e of S.E){if(!e.dead&&Math.hypot(e.x-b.x,e.y-b.y)<e.s+2){b.dead=1;e.hp-=b.dmg;e.hf=.08;if(e.hp<=0)kill(e);else boom(b.x,b.y,'#ffd84a',3);break}}}
@@ -342,10 +343,15 @@ function banner(col,ttl,desc){const el=$('pick');el.innerHTML=`<i style="backgro
 function applySup(k){
   if(k==='e'){S.en=Math.min(100,S.en+50);pickMsg(k,'위성 에너지 +50')}
   else if(k==='h'){S.hp=Math.min(100,S.hp+20);pickMsg(k,'지구 HP +20')}
-  else if(k==='w'){if(S.wl<5){S.wl++;pickMsg(k,`Lv.${S.wl} ${GNAME[S.wl]} · ${WDESC[S.wl]}`)}else{S.score+=200;pickMsg(k,'이미 최대 · +200점')}}
+  else if(k==='w'){const c=S.load>5?' · 부하 해소':'';S.load=0;if(S.wl<5){S.wl++;pickMsg(k,`Lv.${S.wl} ${GNAME[S.wl]} · ${WDESC[S.wl]}${c}`)}else{S.score+=200;pickMsg(k,'이미 최대 · +200점'+c)}}
   else{S.sh=12;pickMsg(k,'12초 동안 두 번째 방어선')}
   S.score+=20;}
-function fx(dt){for(const g of S.R){g.r+=g.v*dt;g.t-=dt}S.R=S.R.filter(g=>g.t>0);for(const p of S.P){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=.96;p.vy*=.96;p.t-=dt}S.P=S.P.filter(p=>p.t>0)}
+const LR=[0,0,1.4,1.9,2.5,3.1],LH={s:20,d:20,c:35,k:35,b:50,a:100};
+function addLoad(n,hit){if(!S||S.dead||S.wl<=1){if(S)S.load=0;return}S.load=Math.min(100,S.load+n);if(S.load>=100)overload(hit)}
+function overload(hit){const lv=S.wl,[sx,sy]=satXY(),ox=Math.cos(S.a),oy=Math.sin(S.a);S.wl--;S.load=0;
+  S.D.push({x:sx,y:sy,vx:ox*22+rnd(-10,10),vy:oy*22+rnd(-10,10),rot:S.a,vr:rnd(-7,7),t:1.6,lv});boom(sx,sy,'#ff9a3c',14);boom(sx,sy,'#ffd84a',8);S.shake=Math.max(S.shake,.3);buzz([40,30,40]);
+  banner('#ff4d6d',hit?'충격으로 모듈 분리!':'과부하! 모듈 분리',`Lv.${S.wl} ${GNAME[S.wl]}로 하락`)}
+function fx(dt){for(const d of S.D){d.x+=d.vx*dt;d.y+=d.vy*dt;d.rot+=d.vr*dt;d.t-=dt;if(Math.random()<.5)S.P.push({x:d.x,y:d.y,vx:rnd(-6,6),vy:rnd(-6,6),t:.3,c:'#ffb347'})}S.D=S.D.filter(d=>d.t>0);for(const g of S.R){g.r+=g.v*dt;g.t-=dt}S.R=S.R.filter(g=>g.t>0);for(const p of S.P){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=.96;p.vy*=.96;p.t-=dt}S.P=S.P.filter(p=>p.t>0)}
 
 let SC=4;const Q=6;
 function mulberry(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
@@ -458,6 +464,12 @@ const CAP={};for(const k in SUPR)CAP[k]=mk(7,10,g=>{const bg=g.createLinearGradi
   g.fillStyle=`rgb(${SUPR[k]})`;g.fillRect(-2.2,.4,4.4,1.3);g.beginPath();g.arc(0,-1.4,.85,0,TAU);g.fill();g.fillStyle='rgba(255,255,255,.8)';g.beginPath();g.arc(-.25,-1.65,.3,0,TAU);g.fill();
   g.fillStyle='#334155';g.beginPath();g.moveTo(-2.2,2);g.lineTo(-3.2,4);g.lineTo(-2.2,3.6);g.moveTo(2.2,2);g.lineTo(3.2,4);g.lineTo(2.2,3.6);g.fill();g.fillStyle='#475569';g.fillRect(-1.2,3,2.4,.9)});
 
+function drawMods(x,y,r,lv,t,al){if(lv<2)return;ctx.save();ctx.translate(x,y);ctx.rotate(r);ctx.scale(1.4,1.4);ctx.globalAlpha=al;
+  if(lv>=2){ctx.fillStyle='#ff9a3c';for(const q of[-.9,.9]){ctx.fillRect(q-.28,-4.6,.56,2.6)}ctx.fillStyle='#ffe0b0';for(const q of[-.9,.9])ctx.fillRect(q-.28,-4.9,.56,.4)}
+  if(lv>=3){for(const q of[-6.5,6.5]){const g=ctx.createLinearGradient(q-.7,0,q+.7,0);g.addColorStop(0,'#fff3b0');g.addColorStop(1,'#c98a00');ctx.fillStyle=g;rr(ctx,q-.7,-1.3,1.4,2.6,.6);ctx.fill();ctx.fillStyle='#ffd84a';ctx.fillRect(q-.2,-2,.4,.8)}}
+  if(lv>=4){ctx.fillStyle='#ff4d6d';ctx.beginPath();ctx.moveTo(-2,-1.1);ctx.lineTo(0,-2.4);ctx.lineTo(2,-1.1);ctx.lineTo(2,-.4);ctx.lineTo(0,-1.6);ctx.lineTo(-2,-.4);ctx.closePath();ctx.fill()}
+  if(lv>=5){ctx.strokeStyle=`rgba(127,230,255,${.55+.3*Math.sin(t*6)})`;ctx.lineWidth=.35;ctx.beginPath();ctx.arc(0,0,3.4,0,TAU);ctx.stroke();ctx.fillStyle='#7fe6ff';for(const q of[0,2.1,4.2]){const a=q+t*2;ctx.beginPath();ctx.arc(Math.cos(a)*3.4,Math.sin(a)*3.4,.45,0,TAU);ctx.fill()}}
+  ctx.restore();ctx.globalAlpha=1}
 function edgeMark(e,t){const hot=e.k!=='s';if(!hot&&e.r>RSP-25)return;const a=Math.atan2(e.y-CY,e.x-CX),[x,y]=edgePt(a,5),z=e.k==='M'?4.2:hot?2.8:1.8;
   ctx.save();ctx.translate(x,y);ctx.rotate(a+Math.PI);ctx.globalAlpha=hot?.65+.35*Math.sin(t*12):.55;ctx.fillStyle=hot?(e.k==='M'?'#c084fc':'#ff4d6d'):'#94a3b8';
   ctx.beginPath();ctx.moveTo(z,0);ctx.lineTo(-z*.8,-z);ctx.lineTo(-z*.8,z);ctx.closePath();ctx.fill();ctx.restore();ctx.globalAlpha=1;if(hot)glow(x,y,z*2.4,e.k==='M'?'rgba(192,132,252,.5)':'rgba(255,77,109,.45)')}
@@ -522,9 +534,10 @@ function draw(t){
   if(S.cause!=='sat'||!dead){const ox=Math.cos(S.a),oy=Math.sin(S.a);
     ctx.setLineDash([1,3]);ctx.strokeStyle='rgba(255,225,140,.16)';ctx.lineWidth=.5;ctx.beginPath();ctx.moveTo(sx+ox*8,sy+oy*8);ctx.lineTo(sx+ox*150,sy+oy*150);ctx.stroke();ctx.setLineDash([]);
     if(inSun)glow(sx,sy,9+Math.sin(t*6),'rgba(255,215,110,.38)');
-    put(SAT,sx,sy,S.a+Math.PI/2,.5);
+    put(SAT,sx,sy,S.a+Math.PI/2,.5);drawMods(sx,sy,S.a+Math.PI/2,S.wl,t,1);
     if(S.mf>0)glow(sx+ox*5,sy+oy*5,4,'rgba(255,240,190,1)');
     if(S.hurt>0&&Math.sin(t*40)>0)glow(sx,sy,9,'rgba(255,60,80,.8)')}
+  for(const d of S.D){ctx.save();ctx.translate(d.x,d.y);ctx.rotate(d.rot);ctx.globalAlpha=Math.min(1,d.t);ctx.fillStyle=['','','#ff9a3c','#ffd84a','#ff4d6d','#7fe6ff'][d.lv];rr(ctx,-1.4,-1,2.8,2,.5);ctx.fill();ctx.strokeStyle='#cbd5e1';ctx.lineWidth=.3;ctx.stroke();ctx.restore();ctx.globalAlpha=1;glow(d.x,d.y,3,'rgba(255,170,70,.8)')}
   const boss=S.E.find(e=>e.k==='M');if(boss){ctx.fillStyle='rgba(15,18,45,.85)';rr(ctx,96,6,78,4,2);ctx.fill();const bg=ctx.createLinearGradient(96,0,174,0);bg.addColorStop(0,'#8b5cf6');bg.addColorStop(1,'#ec4899');ctx.fillStyle=bg;rr(ctx,96.5,6.5,Math.max(1,77*boss.hp/boss.mhp),3,1.5);ctx.fill()}
   if(S.blast>0){const k=1-S.blast/.7;ctx.globalCompositeOperation='lighter';ctx.strokeStyle=`rgba(255,200,120,${S.blast*1.2})`;ctx.lineWidth=3*(1-k)+.5;ctx.beginPath();ctx.arc(CX,CY,RA+k*230,0,TAU);ctx.stroke();ctx.strokeStyle=`rgba(255,255,240,${S.blast})`;ctx.lineWidth=.8;ctx.beginPath();ctx.arc(CX,CY,RA+k*200,0,TAU);ctx.stroke();ctx.globalCompositeOperation='source-over';
     if(S.blast>.5){ctx.fillStyle=`rgba(255,240,210,${(S.blast-.5)*2})`;ctx.fillRect(-10,-10,W+20,H+20)}}
@@ -538,7 +551,7 @@ function hud(){{const p=S?S.bomb:0,bt=$('bomb');$('bring').setAttribute('stroke-
   $('score').textContent=S.score.toLocaleString('en-US');
   const mm=Math.floor(S.t/60),ss=String(Math.floor(S.t%60)).padStart(2,'0');
   $('info').textContent=S.mode==='wave'?`W${S.wave} ${S.brk>0?'--':Math.ceil(30-S.wt)+'s'}`:`${mm}:${ss}`;
-  $('buff').innerHTML=S.dead?'':`<b>Lv.${S.wl} ${GNAME[S.wl]}</b> <span class="gd">${[1,2,3,4,5].map(i=>`<i class="${i<=S.wl?'on':''}"></i>`).join('')}</span>${S.sh>0?`<em>보호막 ${Math.ceil(S.sh)}초</em>`:''}`}
+  $('buff').innerHTML=S.dead?'':`<b>Lv.${S.wl} ${GNAME[S.wl]}</b> <span class="gd">${[1,2,3,4,5].map(i=>`<i class="${i<=S.wl?'on':''}"></i>`).join('')}</span><span class="ld${S.load>75?' hot':''}${S.wl<2?' off':''}"><small>부하</small><span><i style="width:${S.load.toFixed(0)}%"></i></span></span>${S.sh>0?`<em>보호막 ${Math.ceil(S.sh)}초</em>`:''}`}
 
 function fit(){const st=$('stage'),r=st.getBoundingClientRect();if(r.width<10||r.height<10)return;const dpr=Math.min(2.5,window.devicePixelRatio||1),k=r.width/W;
   cv.style.width=r.width+'px';cv.style.height=r.height+'px';cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr);SC=cv.width/W;
