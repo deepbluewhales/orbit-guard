@@ -46,7 +46,7 @@ button:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
 #pick{position:absolute;top:58px;max-width:calc(100% - 24px);z-index:3;left:50%;transform:translate(-50%,-10px) scale(.9);display:flex;align-items:center;gap:8px;background:#0b1026f0;border:3px solid #2f3a6e;padding:8px 14px;opacity:0;transition:.18s;pointer-events:none;white-space:normal;width:max-content}
 #pick.on{opacity:1;transform:translate(-50%,0) scale(1)}
 #pick i{width:16px;height:16px;flex:none;box-shadow:inset 0 0 0 2px #fff8}
-#pick b{font-size:16px}#pick span{font-size:13px;color:#c8cff0}
+#pick b{font-size:16px;white-space:nowrap}#pick span{font-size:13px;color:#c8cff0}
 #buff{position:absolute;left:12px;top:12px;font-size:14px;color:#e8ecff;pointer-events:none;display:flex;align-items:center;gap:8px;flex-wrap:wrap;text-shadow:0 1px 3px #000}#buff b{font-weight:500}.gd{display:flex;gap:4px}.gd i{width:6px;height:6px;border-radius:50%;background:#34407a}.gd i.on{background:#7fe6ff;box-shadow:0 0 6px #7fe6ff}#buff .ld{display:flex;align-items:center;gap:5px}#buff .ld small{font-size:11px;color:#ffcf6b}#buff .ld>span{width:56px;height:6px;border-radius:3px;background:#1d2550;overflow:hidden;box-shadow:inset 0 0 0 1px #34407a}#buff .ld i{display:block;height:100%;background:linear-gradient(90deg,#ffd84a,#ff9a3c 60%,#ff4d6d)}#buff .ld.hot small{color:#ff4d6d;animation:lblink .5s steps(2) infinite}#buff .ld.off{opacity:.35}@keyframes lblink{50%{opacity:.3}}
 #buff em{font-style:normal;font-size:12px;color:#7fe6ff;width:100%}
 .set{display:flex;align-items:center;gap:10px;margin-top:12px;text-align:left}.set>span{width:2.6em;font-size:13px;color:var(--mut)}
@@ -241,7 +241,7 @@ ko:{earth:'지구',sat:'위성',pause:'일시정지',padHint:'조종대를 돌�
   how:[['조작',['하단 조종대를 돌리면 위성이 같은 방향으로 회전','조종대를 누르고 있는 동안 자동 발사 · 총알 무제한','왼쪽 아래 톱니바퀴에서 조종 감도 설정']],
     ['생존',['지구 HP와 위성 에너지 중 하나라도 0이 되면 게임 오버','위성이 맞거나 지구가 맞으면 위성 에너지 감소','노란 햇빛 구역에 있으면 위성 에너지 회복','화면 가장자리 화살표가 화면 밖에서 오는 위협 방향을 알려줘요']],
     ['위협',['흰 유성: 피하기만 하면 대기권에서 타서 사라져요','회색 운석·우주 쓰레기·혜성·UFO·자폭 드론·장갑 운석: 발사로 격추','유성우: 빨간 경보 방향에서 유성이 한꺼번에 쏟아져요','블랙홀: 총알과 보급품을 빨아들이고 위성을 끌어당겨요 · 광역 폭탄으로만 제거, 버티면 저절로 사라져요','모선: 5웨이브마다 등장 · 레이저와 드론 공격, 격파하면 보급품']],
-    ['보급·무기',['보급품: 궤도 위 과녁과 조종대 레이더에 표시된 지점으로 가서 받기 (노랑 에너지 · 초록 수리 · 주황 무기 · 하늘 보호막)','무기는 최대 Lv.5 · 오를 때마다 위성에 부품이 붙어요','시간이 지나거나 맞으면 부하가 쌓이고, 100%면 부품이 떨어져 한 단계 하락 · 무기 보급품을 받으면 부하 해소','광역 폭탄: 격추·햇빛·시간으로 게이지를 모아 오른쪽 아래 버튼으로 발사 · 화면 안 모든 위협에 피해 3','보호막: 12초 동안 지구를 감싸는 두 번째 방어선']],
+    ['보급·무기',['보급품: 궤도 위 과녁과 조종대 레이더에 표시된 지점으로 가서 받기 (노랑 에너지 · 초록 수리 · 주황 무기 · 하늘 보호막)','무기는 최대 Lv.5 · 오를 때마다 위성에 부품이 붙어요','시간이 지나거나 맞으면 부하가 쌓이고, 100%면 부품이 떨어져 한 단계 하락 · 무기 보급품을 받으면 부하 해소','광역 폭탄: 격추·햇빛·시간으로 게이지를 모아 오른쪽 아래 버튼으로 발사 · 화면 안 모든 위협에 피해 3','보호막: 12초 동안 지구를 감싸는 두 번째 방어선','우주 씨앗: 아주 가끔 우주에서 날아와요 · 받으면 지구 HP +15 · 총알에 맞으면 깨지니 받을 땐 손을 떼세요']],
     ['모드',['웨이브 모드: 30초씩 20웨이브 · 18~20웨이브는 고난도 · 20웨이브 최종 보스를 잡으면 엔딩','무한 모드: 끝없이 버티며 최고 점수 도전 · 모선은 2분마다']]],
   endlessStart:'무한 모드 시작',resume:'계속하기',satDead:'위성이 파괴됐어요',earthDead:'지구가 멸망했어요',newBest:'새 최고 기록!',best:'최고 기록',score:'점수',time:'지킨 시간',reached:'도달 웨이브',kills:'격추',gunLv:'무기 레벨',retry:'다시 하기',
   newt:{h:['블랙홀','총알과 보급품을 빨아들여요 · 광역 폭탄으로만 제거'],d:['우주 쓰레기','궤도를 돌며 위성 길을 막아요'],u:['UFO','지구에 레이저를 쏴요'],c:['혜성','빠르게 돌진해요'],k:['자폭 드론','위성을 쫓아와요'],a:['장갑 운석','아주 단단하고 쪼개져요'],rain:['유성우 경보','한 방향에서 유성이 쏟아져요'],M:['모선 출현!','격파하면 보급품을 떨궈요']},
@@ -251,6 +251,7 @@ ko:{earth:'지구',sat:'위성',pause:'일시정지',padHint:'조종대를 돌�
   rain:'유성우 경보',rainD:'빨간 표시 방향에서 쏟아져요',holeGone:'블랙홀이 사라졌어요',satHit:'위성 피격!',holeAte:'블랙홀이 보급품을 삼켰어요',supLost:'보급품이 우주로 날아갔어요',
   supn:{e:'에너지 팩',h:'수리 키트',w:'무기 업그레이드',s:'보호막'},gname:['','싱글 샷','래피드 샷','트리플 샷','헤비 트리플','스프레드 샷'],wdesc:['','단발','연사 속도 업','3방향 확산탄','확산탄 + 공격력 2배','5방향 확산탄'],
   supE:'위성 에너지 +50',supH:'지구 HP +20',cooled:' · 부하 해소',maxed:'이미 최대 · +200점',supS:'12초 동안 두 번째 방어선',
+  seedT:'우주 씨앗 발견!',seedD:'받으면 지구 HP +15 · 쏘면 깨져요',seedGot:'지구 복원!',seedGotD:'우주 씨앗 · 지구 HP +15',seedBroke:'우주 씨앗이 깨졌어요',seedMiss:'우주 씨앗을 놓쳤어요',
   shockOff:'충격으로 모듈 분리!',overOff:'과부하! 모듈 분리',dropTo:(l,n)=>`Lv.${l} ${n}로 하락`,fire:'발사!',load:'부하',shield:s=>`보호막 ${s}초`},
 en:{earth:'Earth',sat:'Sat',pause:'Pause',padHint:'Turn the wheel to steer · hold to auto-fire',gearAria:'Sensitivity',bomb:'Area Bomb',sensT:'Steering sensitivity',sensD:'How far the satellite turns for each turn of the wheel',low:'Low',mid:'Normal',high:'High',
   skip:'Skip ›',e1:'The twentieth assault is over.',e2:'Raining meteors and asteroids,<br>space debris blocking the orbit,<br>UFOs and an alien fleet targeting Earth,<br>even the black holes that swallowed everything.',e3:'A single guardian satellite<br>held its orbit to the very end.',
@@ -261,7 +262,7 @@ en:{earth:'Earth',sat:'Sat',pause:'Pause',padHint:'Turn the wheel to steer · ho
   how:[['Controls',['Turn the wheel at the bottom and the satellite turns the same way','Hold the wheel to auto-fire · unlimited bullets','Set steering sensitivity with the gear at the bottom left']],
     ['Survival',['Game over if Earth HP or satellite energy hits 0','Hits on the satellite or on Earth drain satellite energy','Stay in the yellow sunlight zone to recharge satellite energy','Arrows on the screen edge show where off-screen threats are coming from']],
     ['Threats',['White meteors: just dodge them, they burn up in the atmosphere','Grey asteroids, space debris, comets, UFOs, kamikaze drones, armored asteroids: shoot them down','Meteor shower: meteors pour in from the red warning direction','Black hole: swallows bullets and supplies and pulls your satellite · only an area bomb removes it, or wait until it collapses','Mothership: every 5 waves · lasers and drones, drops supplies when destroyed']],
-    ['Supplies & Weapons',['Supplies: move to the target marked on the orbit and on the wheel radar to catch them (yellow energy · green repair · orange weapon · cyan shield)','Weapons go up to Lv.5 · each level adds a part to your satellite','Load builds over time and when hit; at 100% a part breaks off and you drop a level · a weapon supply clears the load','Area bomb: fill the gauge by shooting, sunlight and time, then fire with the bottom-right button · 3 damage to every threat on screen','Shield: a second defense line around Earth for 12 seconds']],
+    ['Supplies & Weapons',['Supplies: move to the target marked on the orbit and on the wheel radar to catch them (yellow energy · green repair · orange weapon · cyan shield)','Weapons go up to Lv.5 · each level adds a part to your satellite','Load builds over time and when hit; at 100% a part breaks off and you drop a level · a weapon supply clears the load','Area bomb: fill the gauge by shooting, sunlight and time, then fire with the bottom-right button · 3 damage to every threat on screen','Shield: a second defense line around Earth for 12 seconds','Cosmic Seed: rarely drifts in from space · catch it for Earth HP +15 · bullets shatter it, so stop firing to catch it']],
     ['Modes',['Wave Mode: 20 waves of 30 seconds · waves 18-20 are extra hard · beat the final boss in wave 20 for the ending','Endless Mode: survive as long as you can for a high score · a mothership every 2 minutes']]],
   endlessStart:'Endless Mode',resume:'Resume',satDead:'Satellite destroyed',earthDead:'Earth has fallen',newBest:'New best score!',best:'Best',score:'Score',time:'Time defended',reached:'Wave reached',kills:'Kills',gunLv:'Weapon level',retry:'Play Again',
   newt:{h:['Black hole','Swallows bullets and supplies · only an area bomb removes it'],d:['Space debris','Spins around the orbit and blocks your path'],u:['UFO','Fires lasers at Earth'],c:['Comet','Charges in fast'],k:['Kamikaze drone','Chases your satellite'],a:['Armored asteroid','Very tough and splits apart'],rain:['Meteor shower','Meteors pour in from one direction'],M:['Mothership incoming!','Destroy it to get supplies']},
@@ -271,6 +272,7 @@ en:{earth:'Earth',sat:'Sat',pause:'Pause',padHint:'Turn the wheel to steer · ho
   rain:'Meteor shower',rainD:'Incoming from the red marker',holeGone:'The black hole vanished',satHit:'Satellite hit!',holeAte:'A black hole swallowed the supplies',supLost:'Supplies drifted into space',
   supn:{e:'Energy pack',h:'Repair kit',w:'Weapon upgrade',s:'Shield'},gname:['','Single Shot','Rapid Shot','Triple Shot','Heavy Triple','Spread Shot'],wdesc:['','single fire','faster fire rate','3-way spread','spread + double damage','5-way spread'],
   supE:'Satellite energy +50',supH:'Earth HP +20',cooled:' · load cleared',maxed:'Already maxed · +200 pts',supS:'Second defense line for 12s',
+  seedT:'Cosmic Seed spotted!',seedD:"Catch it: Earth HP +15 · Don't shoot it",seedGot:'Earth restored!',seedGotD:'Cosmic Seed · Earth HP +15',seedBroke:'The Cosmic Seed shattered',seedMiss:'The Cosmic Seed was lost',
   shockOff:'Impact! Module lost!',overOff:'Overload! Module lost',dropTo:(l,n)=>`Dropped to Lv.${l} ${n}`,fire:'FIRE!',load:'Load',shield:s=>`Shield ${s}s`}};
 let LANG='ko';
 const L=()=>I18N[LANG],T=(k,...a)=>{const v=L()[k]??I18N.ko[k];return typeof v==='function'?v(...a):v};
@@ -301,7 +303,7 @@ function title(){
   ov.hidden=false;
 }
 function start(mode){
-  S={mode,t:0,wave:1,wt:0,brk:0,hp:100,en:100,a:-Math.PI/2,wl:1,cd:0,sh:0,score:0,kills:0,bomb:0,blast:0,load:0,D:[],win:0,winT:0,bh:6,E:[],B:[],P:[],R:[],mf:0,U:[],L:[],sun:rnd(0,TAU),sp:1.2,su:3.5,uf:14,bt:120,rt:8,boss:0,rain:null,seen:{},shake:0,flash:0,hurt:0,low:0,dead:0,shown:0};
+  S={mode,t:0,wave:1,wt:0,brk:0,hp:100,en:100,a:-Math.PI/2,wl:1,cd:0,sh:0,score:0,kills:0,bomb:0,blast:0,load:0,D:[],win:0,winT:0,bh:6,gt:rnd(40,70),green:0,E:[],B:[],P:[],R:[],mf:0,U:[],L:[],sun:rnd(0,TAU),sp:1.2,su:3.5,uf:14,bt:120,rt:8,boss:0,rain:null,seen:{},shake:0,flash:0,hurt:0,low:0,dead:0,shown:0};
   paused=false;ov.hidden=true;toast(mode==='wave'?'WAVE 1/20':T('endlessStart'));
 }
 function pause(){if(!S||S.dead)return;paused=true;ov.innerHTML=`<div class="card"><div class="ttl px" style="color:var(--en)">PAUSE</div><button class="big" data-act="resume">${T('resume')}</button><button class="big alt" data-act="menu">${T('menu')}</button></div>`;ov.hidden=false}
@@ -378,6 +380,8 @@ function spawnU(d){first('u');S.E.push({k:'u',a:rnd(0,TAU),r:RSP,v:22,hp:4+Math.
 function spawnBoss(d,fin){const hp=fin?240:40+Math.round(d*5)+HARD()*15;
   if(fin)banner('#ff2d55',T('finalBoss'),T('finalBossD'));else banner('#8b5cf6',T('mother'),T('motherD'));
   S.E.push({k:'M',fin:!!fin,a:rnd(0,TAU),r:RSP,v:20,hp,mhp:hp,s:fin?19:13,w:(fin?.12:.16)*(Math.random()<.5?-1:1),ft:3,st:4,hf:0});S.boss=1}
+function spawnSeed(){S.E.push({k:'g',a:rnd(0,TAU),r:RSP,v:19,hp:1,s:3,da:rnd(-.05,.05),hf:0});banner('#7dff9a',T('seedT'),T('seedD'))}
+function catchSeed(e){S.hp=Math.min(100,S.hp+15);S.green=1.4;S.score+=50;const[sx,sy]=satXY();boom(sx,sy,'#9cff8a',14);boom(CX,CY,'#9cff8a',20);banner('#7dff9a',T('seedGot'),T('seedGotD'));buzz([20,30,20])}
 function spawnHole(){first('h');const a=rnd(0,TAU);S.E.push({k:'h',a,r:RSP,tr:rnd(56,70),v:32,hp:3,s:6,w:rnd(.05,.09)*(Math.random()<.5?-1:1),life:rnd(22,28),hf:0})}
 function pickSup(){const q=Math.random(),lowHp=S.hp<50;
   if(q<(lowHp?.4:.22))return'h';if(q<(lowHp?.68:.55))return'e';if(q<(lowHp?.88:.85))return'w';return's'}
@@ -404,9 +408,9 @@ function kill(e,byBomb){e.dead=1;S.kills++;S.score+=PTS[e.k];if(!byBomb)addBomb(
   if(e.k==='M'){S.boss=0;S.shake=.6;banner('#8b5cf6',T('motherKill'),T('motherKillD'));
     S.U.push({a:e.a,r:RE+1,w:.8,k:'w'},{a:e.a+Math.PI,r:RE+1,w:.8,k:'h'})}}
 function addBomb(n){if(!S||S.dead)return;const was=S.bomb>=100;S.bomb=Math.min(100,S.bomb+n);if(!was&&S.bomb>=100)banner('#ff9a3c',T('bombReady'),T('bombReadyD'))}
-const onScr=e=>!e.dead&&e.x>=-4&&e.x<=W+4&&e.y>=-4&&e.y<=H+4;
+const onScr=e=>!e.dead&&e.k!=='g'&&e.x>=-4&&e.x<=W+4&&e.y>=-4&&e.y<=H+4;
 function useBomb(){if(!S||S.dead||paused||S.bomb<100)return;if(!S.E.some(onScr)){toast(T('noThreat'));return}S.bomb=0;S.blast=.7;S.shake=.5;S.flash=0;buzz([30,40,60]);
-  let n=0;for(const e of S.E){if(e.dead||e.x<-4||e.x>W+4||e.y<-4||e.y>H+4)continue;n++;e.hp-=3;e.hf=.25;
+  let n=0;for(const e of S.E){if(e.dead||e.k==='g'||e.x<-4||e.x>W+4||e.y<-4||e.y>H+4)continue;n++;e.hp-=3;e.hf=.25;
     if(e.hp<=0)kill(e,true);else boom(e.x,e.y,'#ffd84a',10)}
   S.E=S.E.filter(e=>!e.dead);banner('#ff9a3c',T('bomb')+'!',T('bombHit',n))}
 $('bomb').addEventListener('click',e=>{e.stopPropagation();useBomb()});
@@ -415,7 +419,7 @@ function laser(e,dm){const guard=S.sh>0?RS:RA,x2=CX+Math.cos(e.a)*guard,y2=CY+Ma
 
 function update(dt){
   if(S.dead){S.dead+=dt;S.shake=Math.max(S.shake,.15);fx(dt);if(S.dead>1.8&&!S.shown){S.shown=1;gameOver()}return}
-  S.t+=dt;S.sun=(S.sun+.11*dt)%TAU;S.low-=dt;S.flash=Math.max(0,S.flash-dt);S.shake=Math.max(0,S.shake-dt);S.hurt=Math.max(0,S.hurt-dt);S.mf-=dt;
+  S.t+=dt;S.sun=(S.sun+.11*dt)%TAU;S.low-=dt;S.flash=Math.max(0,S.flash-dt);S.green=Math.max(0,(S.green||0)-dt);S.shake=Math.max(0,S.shake-dt);S.hurt=Math.max(0,S.hurt-dt);S.mf-=dt;
   if(S.mode==='wave'){
     if(S.brk>0){S.brk-=dt;if(S.brk<=0){S.wave++;S.wt=0;toast(S.wave===MAXW?'FINAL WAVE 20/20':'WAVE '+S.wave+'/'+MAXW);if(S.wave>=18&&S.wave<MAXW)banner('#ff4d6d',T('danger',S.wave),T('dangerD'));if(S.wave%5===0)spawnBoss(S.wave,S.wave===MAXW)}}
     else if(!S.win){S.wt+=dt;if(S.boss||S.wave===MAXW)S.wt=Math.min(S.wt,29.5);if(S.wt>=30){S.brk=3.5;const b=300*S.wave;S.score+=b;toast(T('waveClear',b))}}}
@@ -435,6 +439,7 @@ function update(dt){
     if(d>=7&&!S.rain){S.rt-=dt;if(S.rt<=0){S.rt=rnd(22,30);S.rain={a:rnd(0,TAU),warn:2.2,left:12,tick:0};banner('#ff4d6d',T('rain'),T('rainD'))}}}
   if(S.rain){const R=S.rain;if(R.warn>0)R.warn-=dt;else{R.tick-=dt;if(R.tick<=0){R.tick=.16;S.E.push({k:'s',a:R.a+rnd(-.28,.28),r:RSP,v:rnd(20,26),hp:1,s:1.5});if(--R.left<=0)S.rain=null}}}
   S.su-=dt;if(S.su<=0){S.su=rnd(6,9);S.U.push({a:rnd(0,TAU),r:RE+1,w:2.8,w0:2.8,k:pickSup()})}
+  if((S.mode==='wave'?S.wave>=4:S.t>=60)&&!S.E.some(e=>e.k==='g')){S.gt-=dt;if(S.gt<=0){S.gt=rnd(60,90);spawnSeed()}}
   const[sx,sy]=satXY(),guard=S.sh>0?RS:RA;
   for(const e of S.E){
     if(e.k==='u'||e.k==='M'){const orb=e.k==='M'?74:76;
@@ -447,12 +452,13 @@ function update(dt){
     else{e.r-=e.v*dt;if(e.da)e.a+=e.da*dt}
     if(e.k!=='k'){e.x=CX+Math.cos(e.a)*e.r;e.y=CY+Math.sin(e.a)*e.r}if(e.hf>0)e.hf-=dt;
     if(e.k==='u'||e.k==='M'||e.k==='h')continue;
+    if(e.k==='g'){if(Math.hypot(e.x-sx,e.y-sy)<e.s+6){e.dead=1;catchSeed(e)}else if(e.r<=RA+1){e.dead=1;burn(e.x,e.y);boom(e.x,e.y,'#9cff8a',6);toast(T('seedMiss'))}continue}
     if(Math.hypot(e.x-sx,e.y-sy)<e.s+3.5){e.dead=1;hurtSat({s:10,b:20,c:18,d:12,k:18,a:30}[e.k]);addLoad(LH[e.k],1);S.hurt=.4;S.shake=.2;boom(e.x,e.y,'#ffffff',8);buzz(25);toast(T('satHit'))}
     else if(e.r<=guard){e.dead=1;if(S.sh>0)boom(e.x,e.y,'#7fe6ff',6);else if(e.k==='s')burn(e.x,e.y);else{hurtEarth({b:12,c:18,d:3,k:6,a:25}[e.k]);boom(e.x,e.y,'#ff9a3c',14)}}}
   const holes=S.E.filter(e=>e.k==='h'&&!e.dead);
   for(const b of S.B){for(const h of holes){const dx=h.x-b.x,dy=h.y-b.y,dd=Math.hypot(dx,dy);if(dd<3.5){b.dead=1;break}if(dd<36){const f=Math.min(1400,26000/(dd*dd+40));b.vx+=dx/dd*f*dt;b.vy+=dy/dd*f*dt}}if(b.dead)continue;
     b.x+=b.vx*dt;b.y+=b.vy*dt;if(Math.hypot(b.x-CX,b.y-CY)>RSP){b.dead=1;continue}
-    for(const e of S.E){if(!e.dead&&e.k!=='h'&&Math.hypot(e.x-b.x,e.y-b.y)<e.s+2){b.dead=1;e.hp-=b.dmg;e.hf=.08;if(e.hp<=0)kill(e);else boom(b.x,b.y,'#ffd84a',3);break}}}
+    for(const e of S.E){if(!e.dead&&e.k!=='h'&&Math.hypot(e.x-b.x,e.y-b.y)<e.s+2){if(e.k==='g'){b.dead=1;e.dead=1;boom(e.x,e.y,'#9cff8a',12);boom(e.x,e.y,'#ffd86b',6);toast(T('seedBroke'));break}b.dead=1;e.hp-=b.dmg;e.hf=.08;if(e.hp<=0)kill(e);else boom(b.x,b.y,'#ffd84a',3);break}}}
   for(const u of S.U){if(u.w>0){u.w-=dt;continue}u.r+=24*dt;{const ux=CX+Math.cos(u.a)*u.r,uy=CY+Math.sin(u.a)*u.r;if(holes.some(h=>Math.hypot(h.x-ux,h.y-uy)<14)){u.dead=1;boom(ux,uy,'#b48cff',8);toast(T('holeAte'));continue}}
     if(Math.abs(adiff(u.a,S.a))*RO<9&&Math.abs(u.r-RO)<7){u.dead=1;applySup(u.k);boom(sx,sy,SUPC[u.k],10)}
     else if(u.r>RSP-50){u.dead=1;toast(T('supLost'))}}
@@ -597,8 +603,8 @@ function drawMods(x,y,r,lv,t,al){if(lv<2)return;ctx.save();ctx.translate(x,y);ct
   if(lv>=5){ctx.strokeStyle=`rgba(127,230,255,${.55+.3*Math.sin(t*6)})`;ctx.lineWidth=.35;ctx.beginPath();ctx.arc(0,0,3.4,0,TAU);ctx.stroke();ctx.fillStyle='#7fe6ff';for(const q of[0,2.1,4.2]){const a=q+t*2;ctx.beginPath();ctx.arc(Math.cos(a)*3.4,Math.sin(a)*3.4,.45,0,TAU);ctx.fill()}}
   ctx.restore();ctx.globalAlpha=1}
 function edgeMark(e,t){const hot=e.k!=='s';if(!hot&&e.r>RSP-25)return;const a=Math.atan2(e.y-CY,e.x-CX),[x,y]=edgePt(a,5),z=e.k==='M'?4.2:hot?2.8:1.8;
-  ctx.save();ctx.translate(x,y);ctx.rotate(a+Math.PI);ctx.globalAlpha=hot?.65+.35*Math.sin(t*12):.55;ctx.fillStyle=hot?(e.k==='M'?'#c084fc':'#ff4d6d'):'#94a3b8';
-  ctx.beginPath();ctx.moveTo(z,0);ctx.lineTo(-z*.8,-z);ctx.lineTo(-z*.8,z);ctx.closePath();ctx.fill();ctx.restore();ctx.globalAlpha=1;if(hot)glow(x,y,z*2.4,e.k==='M'?'rgba(192,132,252,.5)':'rgba(255,77,109,.45)')}
+  ctx.save();ctx.translate(x,y);ctx.rotate(a+Math.PI);ctx.globalAlpha=hot?.65+.35*Math.sin(t*12):.55;ctx.fillStyle=e.k==='g'?'#7dff9a':hot?(e.k==='M'?'#c084fc':'#ff4d6d'):'#94a3b8';
+  ctx.beginPath();ctx.moveTo(z,0);ctx.lineTo(-z*.8,-z);ctx.lineTo(-z*.8,z);ctx.closePath();ctx.fill();ctx.restore();ctx.globalAlpha=1;if(hot)glow(x,y,z*2.4,e.k==='g'?'rgba(125,255,154,.55)':e.k==='M'?'rgba(192,132,252,.5)':'rgba(255,77,109,.45)')}
 function bracket(x,y,s,c,a){ctx.strokeStyle=`rgba(${c},${a})`;ctx.lineWidth=.6;ctx.beginPath();for(const[sx,sy]of[[-1,-1],[1,-1],[1,1],[-1,1]]){ctx.moveTo(x+sx*s,y+sy*s*.4);ctx.lineTo(x+sx*s,y+sy*s);ctx.lineTo(x+sx*s*.4,y+sy*s)}ctx.stroke()}
 
 function draw(t){
@@ -618,7 +624,7 @@ function draw(t){
   ctx.setLineDash([1.4,2.6]);ctx.lineDashOffset=-t*2;ctx.strokeStyle='rgba(150,175,235,.3)';ctx.lineWidth=.4;ctx.beginPath();ctx.arc(CX,CY,RO,0,TAU);ctx.stroke();ctx.setLineDash([]);
   const dead=S&&S.dead?S.dead:0,edead=S&&S.cause==='earth'?dead:0;
   if(!edead){const ag=ctx.createRadialGradient(CX,CY,RE*.92,CX,CY,RA+6);ag.addColorStop(0,'rgba(110,190,255,0)');ag.addColorStop(.22,'rgba(110,190,255,.5)');ag.addColorStop(.55,'rgba(80,150,255,.15)');ag.addColorStop(1,'rgba(80,150,255,0)');ctx.fillStyle=ag;ctx.beginPath();ctx.arc(CX,CY,RA+6,0,TAU);ctx.fill()}
-  renderEarth(t*.16,sun,S?1-S.hp/100:0,edead,t);ctx.drawImage(eCan,CX-RE,CY-RE,RE*2,RE*2);
+  renderEarth(t*.16,sun,S?1-S.hp/100:0,edead,t);ctx.drawImage(eCan,CX-RE,CY-RE,RE*2,RE*2);if(S&&S.green>0)glow(CX,CY,RE*2.3,`rgba(120,255,140,${Math.min(.7,S.green*.5)})`);
   if(edead)glow(CX,CY,RE*1.6*Math.max(0,1-edead*.5),'rgba(255,150,60,.9)');
   if(!edead){ctx.strokeStyle='rgba(160,220,255,.3)';ctx.lineWidth=.45;ctx.beginPath();ctx.arc(CX,CY,RA,0,TAU);ctx.stroke()}
   if(!S)return;
@@ -645,6 +651,8 @@ function draw(t){
     else if(e.k==='d'){put(DEB[e.v0%2],e.x,e.y,e.spin*1.3,.9);if(Math.random()<.04)glow(e.x+rnd(-2,2),e.y+rnd(-2,2),1.5,'rgba(255,200,120,1)')}
     else if(e.k==='k'){const an=Math.atan2(sy-e.y,sx-e.x);glow(e.x-Math.cos(an)*3.4,e.y-Math.sin(an)*3.4,3.2+Math.random(),'rgba(255,110,60,.95)');put(DRONE,e.x,e.y,an,.9)}
     else if(e.k==='u'){glow(e.x,e.y+3,6,'rgba(120,255,170,.25)');put(UFO,e.x,e.y,0,.85);for(let i=-2;i<=2;i++)if(Math.sin(t*8+i*1.3)>0)glow(e.x+i*3.2,e.y+1.2,1.4,'rgba(255,230,120,1)')}
+    else if(e.k==='g'){const pu=.7+.3*Math.sin(t*6);for(let i=1;i<8;i++){ctx.fillStyle=`rgba(160,255,150,${.55-i*.065})`;ctx.beginPath();ctx.arc(e.x+ox*i*1.7,e.y+oy*i*1.7,Math.max(.2,1.2-i*.12),0,TAU);ctx.fill()}
+      glow(e.x,e.y,10*pu,'rgba(140,255,150,.6)');glow(e.x,e.y,4.5,'rgba(255,240,150,.9)');ctx.save();ctx.translate(e.x,e.y);ctx.rotate(t*1.4);ctx.fillStyle='#ffd86b';ctx.beginPath();ctx.ellipse(0,0,2.3,1.7,0,0,TAU);ctx.fill();ctx.fillStyle='#fff6c8';ctx.beginPath();ctx.ellipse(-.7,-.5,.8,.45,0,0,TAU);ctx.fill();ctx.fillStyle='#5be37a';ctx.beginPath();ctx.ellipse(1.3,-1.7,1.5,.65,-.6,0,TAU);ctx.fill();ctx.restore()}
     else if(e.k==='h'){const R=6.5,fade=Math.min(1,e.life/1.5);ctx.globalAlpha=fade;glow(e.x,e.y,24,'rgba(140,80,255,.35)');
       ctx.setLineDash([1,3]);ctx.strokeStyle='rgba(180,140,255,.28)';ctx.lineWidth=.4;ctx.beginPath();ctx.arc(e.x,e.y,36,0,TAU);ctx.stroke();ctx.setLineDash([]);
       ctx.save();ctx.translate(e.x,e.y);ctx.rotate(-.35);for(let i=0;i<3;i++){ctx.save();ctx.rotate(t*(1.4+i*.5)*(i%2?-1:1));ctx.strokeStyle=i===1?'rgba(190,130,255,.7)':'rgba(255,160,70,.7)';ctx.lineWidth=1.3-i*.3;ctx.beginPath();ctx.ellipse(0,0,R*2-i*1.6,R*.8+i*.3,0,0,TAU);ctx.stroke();ctx.restore()}ctx.restore();
@@ -698,7 +706,7 @@ function drawEnd(t){if(!EBG)return;const c=ec2;c.setTransform(1,0,0,1,0,0);c.cle
   for(const d of edust){const y=((d.y-t*(6+d.z*10))%IH+IH)%IH,x=d.x+Math.sin(t*.35+d.p)*14,a=(.08+.22*d.z)*(.6+.4*Math.sin(t*.8+d.p));eglow(c,x,y,2+d.z*5,'255,240,215',a)}
   c.globalCompositeOperation='source-over'}
 function hud(){{const p=S?S.bomb:0,bt=$('bomb');$('bring').setAttribute('stroke-dasharray',`${(220*p/100).toFixed(1)} 220`);$('bpct').textContent=p>=100?T('fire'):Math.floor(p)+'%';const rd=p>=100&&S&&!S.dead;bt.classList.toggle('ready',rd);bt.disabled=!rd;
-  $('dsup').innerHTML=S?S.U.filter(u=>u.r<RO+6).map(u=>`<circle cx="${(19*Math.cos(u.a)).toFixed(1)}" cy="${(19*Math.sin(u.a)).toFixed(1)}" r="${u.w>0?2.6:3.4}" fill="rgb(${SUPR[u.k]})" stroke="#fff" stroke-width=".6"/>`).join(''):''}$('sweep').setAttribute('transform',`rotate(${(-demoT*140)%360})`);$('wheel').setAttribute('transform',`rotate(${(wheelRot*180/Math.PI).toFixed(1)})`);$('dsat').setAttribute('transform',`rotate(${((S?S.a:-Math.PI/2)*180/Math.PI).toFixed(1)})`);if(!S){$('hpb').style.width='100%';$('enb').style.width='100%';$('score').textContent=String(Math.max(best.wave,best.endless));$('info').textContent='BEST';return}
+  $('dsup').innerHTML=(S?S.E.filter(e=>e.k==='g').map(e=>`<circle cx="${(19*Math.cos(e.a)).toFixed(1)}" cy="${(19*Math.sin(e.a)).toFixed(1)}" r="3.2" fill="#7dff9a" stroke="#fff" stroke-width=".6"/>`).join(''):'')+(S?S.U.filter(u=>u.r<RO+6).map(u=>`<circle cx="${(19*Math.cos(u.a)).toFixed(1)}" cy="${(19*Math.sin(u.a)).toFixed(1)}" r="${u.w>0?2.6:3.4}" fill="rgb(${SUPR[u.k]})" stroke="#fff" stroke-width=".6"/>`).join(''):'')}$('sweep').setAttribute('transform',`rotate(${(-demoT*140)%360})`);$('wheel').setAttribute('transform',`rotate(${(wheelRot*180/Math.PI).toFixed(1)})`);$('dsat').setAttribute('transform',`rotate(${((S?S.a:-Math.PI/2)*180/Math.PI).toFixed(1)})`);if(!S){$('hpb').style.width='100%';$('enb').style.width='100%';$('score').textContent=String(Math.max(best.wave,best.endless));$('info').textContent='BEST';return}
   $('hpb').style.width=S.hp+'%';$('hpb').style.background=S.hp<30?'var(--red)':'var(--hp)';
   $('enb').style.width=S.en+'%';$('enb').style.background=S.en<20?'var(--red)':'var(--en)';
   $('score').textContent=S.score.toLocaleString('en-US');
