@@ -613,7 +613,7 @@ const IMG={},ISC={},IQ=8;
   .forEach(n=>{const im=new Image();im.decoding='async';im.onload=()=>{IMG[n]=im};im.src='assets/sp/'+n+'.webp'});
 function IS(n,w){const k=n+'|'+w;if(ISC[k])return ISC[k];const im=IMG[n];if(!im)return null;const h=w*im.naturalHeight/im.naturalWidth;
   return ISC[k]=mk(w,h,g=>{g.imageSmoothingQuality='high';g.drawImage(im,-w/2,-h/2,w,h)},IQ)}
-const CAPN={e:'capsule-energy',h:'capsule-repair',w:'capsule-weapon',s:'capsule-shield'},MODN=['','','mod-1-barrels','mod-2-pods','mod-3-armor','mod-4-ring'],SATW=19;
+const CAPN={e:'capsule-energy',h:'capsule-repair',w:'capsule-weapon',s:'capsule-shield'},MODN=['','','mod-1-barrels','mod-2-pods','mod-3-armor','mod-4-ring'],SATW=16;
 function drawMods(x,y,r,lv,t,al){if(lv<2)return;
   if(IS('satellite',SATW)){for(let l=2;l<=lv;l++){const sp=IS(MODN[l],SATW);if(!sp)continue;ctx.globalAlpha=al*(l===5?.8+.2*Math.sin(t*6):1);put(sp,x,y,r,1)}ctx.globalAlpha=1;return}ctx.save();ctx.translate(x,y);ctx.rotate(r);ctx.scale(1.4,1.4);ctx.globalAlpha=al;
   if(lv>=2){ctx.fillStyle='#ff9a3c';for(const q of[-.9,.9]){ctx.fillRect(q-.28,-4.6,.56,2.6)}ctx.fillStyle='#ffe0b0';for(const q of[-.9,.9])ctx.fillRect(q-.28,-4.9,.56,.4)}
