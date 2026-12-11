@@ -6,7 +6,7 @@
 <title>Orbit Guardian 360</title>
 <meta name="claude:search" content="Orbit Guardian 360 is a portrait, one-handed mobile arcade shooter where a satellite orbits Earth and defends it from meteors, comets, space debris, UFOs, drones, black holes and alien motherships coming from every direction. Players turn an on-screen control wheel to steer, hold to auto-fire, catch supply capsules, manage weapon load and use an area bomb. Features a 20-wave mode with a final boss and illustrated ending, plus an endless mode.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Black+Han+Sans&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Noto+Sans+KR:wght@700;900&display=swap" rel="stylesheet">
 <link rel="icon" href="favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b0f3a">
 <link rel="preload" as="image" href="assets/ui/title-bg.webp"><link rel="preload" as="image" href="assets/ui/title-logo.webp">
@@ -65,17 +65,19 @@ button:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
 @media (max-height:740px){#ov.ttl{background-size:auto calc(100% + 150px);background-position:right 30% bottom -150px}}
 .tlogo{display:block;width:min(330px,88%);height:auto;margin:2px auto 0;filter:drop-shadow(0 6px 14px #0008)}
 .ttl .sub{margin:4px 0 14px;font-weight:800;font-size:16px;letter-spacing:.2px;color:#6ff3ff;text-shadow:0 0 10px #22d3ee88,0 2px 3px #000c}
-.gb{position:relative;display:flex;align-items:center;justify-content:center;gap:16px;width:100%;height:clamp(66px,19vw,80px);margin:6px 0 -6px;padding:0 0 6px;border:0;border-radius:0;background:url(assets/ui/button-gold.webp) center/100% 100% no-repeat;color:#141a3d;font:400 clamp(24px,7.4vw,30px)/1 "Black Han Sans",system-ui,sans-serif;letter-spacing:.5px;box-shadow:none;cursor:pointer}
-.gb.cy{background-image:url(assets/ui/button-cyan.webp)}
-.gb svg{width:.95em;height:.95em;flex:none;fill:currentColor}.gb.cy svg{width:1.35em}
-.gb:active{transform:translateY(2px) scale(.98);filter:brightness(1.08)}
-.ttl .note{margin:4px 0 8px;font-size:14px;font-weight:700;color:#e9ecff;text-shadow:0 1px 3px #000,0 0 8px #000a}
+.gb{position:relative;display:flex;align-items:center;justify-content:center;gap:14px;width:100%;height:60px;margin:14px 0 0;padding:0 0 1px;border:0;border-radius:999px;overflow:hidden;cursor:pointer;color:#16193b;font:900 23px/1 'Noto Sans KR',system-ui,sans-serif;letter-spacing:.5px;background:linear-gradient(180deg,#ffef7a 0%,#ffcf1f 46%,#ffb000 100%);box-shadow:inset 0 2px 0 #fffbd0,inset 0 -3px 0 #ea8d00,0 5px 0 #c45d00,0 0 18px #ffb30066,0 8px 16px #0007}
+.gb::before{content:'';position:absolute;left:7%;right:7%;top:4px;height:42%;border-radius:999px;background:linear-gradient(#ffffffb0,#ffffff00);pointer-events:none}
+.gb.cy{background:linear-gradient(180deg,#b6fdff 0%,#4ff0fa 46%,#12cde3 100%);box-shadow:inset 0 2px 0 #effffe,inset 0 -3px 0 #0aa8bf,0 5px 0 #08809a,0 0 18px #22d3ee77,0 8px 16px #0007}
+.gb svg,.gb span{position:relative}.gb svg{width:20px;height:20px;flex:none;fill:currentColor}.gb.cy svg{width:34px;height:18px}
+.gb:active{transform:translateY(4px);box-shadow:inset 0 2px 0 #fffbd0,inset 0 -3px 0 #ea8d00,0 1px 0 #c45d00,0 0 12px #ffb30055}
+.gb.cy:active{box-shadow:inset 0 2px 0 #effffe,inset 0 -3px 0 #0aa8bf,0 1px 0 #08809a,0 0 12px #22d3ee55}
+.ttl .note{margin:10px 0 4px;font-size:14px;font-weight:700;color:#e9ecff;text-shadow:0 1px 3px #000,0 0 8px #000a}
 .ttl .note .px{color:#ffd84a}
 .lang.lg2{margin:4px 0 12px;padding:4px;gap:0;background:#0a1240cc;border:2px solid #4fe3ff;border-radius:999px;box-shadow:0 0 12px #22d3ee66,inset 0 0 10px #22d3ee33}
 .lang.lg2 button{min-height:38px;min-width:104px;padding:0 18px;border-radius:999px;font-size:16px;font-weight:800;color:#c9d2ff;letter-spacing:.3px}
 .lang.lg2 button.sel{background:linear-gradient(#3b8cff,#0b4fe6);color:#fff;box-shadow:0 0 0 1px #6fb3ff,0 2px 8px #0b4fe699,inset 0 1px 0 #ffffff55}
-details.how.hw2{margin:10px auto 0;width:84%;border:0;background:none}
-details.hw2 summary{min-height:50px;padding:0 18px;gap:12px;justify-content:center;border:2px solid #4fe3ff;border-radius:999px;background:#0a1240e6;box-shadow:0 0 12px #22d3ee55;color:#fff;font:400 20px/1 "Black Han Sans",system-ui,sans-serif}
+details.how.hw2{margin:16px auto 0;width:84%;border:0;background:none}
+details.hw2 summary{min-height:50px;padding:0 18px;gap:12px;justify-content:center;border:2px solid #4fe3ff;border-radius:999px;background:#0a1240e6;box-shadow:0 0 12px #22d3ee55;color:#fff;font:700 18px/1 'Noto Sans KR',system-ui,sans-serif;letter-spacing:.3px}
 details.hw2 summary .bk{width:26px;height:26px;flex:none;stroke:#7ff0ff;fill:none;stroke-width:2}
 details.hw2 summary .ch{width:20px;height:20px;flex:none;margin-left:auto;stroke:#fff;fill:none;stroke-width:3;transition:transform .2s}
 details.hw2 summary .tx{margin-right:auto}details.hw2[open] summary .ch{transform:rotate(180deg)}
