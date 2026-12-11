@@ -74,7 +74,7 @@ button:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
 .ttl .note{margin:10px 0 4px;font-size:14px;font-weight:700;color:#e9ecff;text-shadow:0 1px 3px #000,0 0 8px #000a}
 .bdg{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;vertical-align:1px;margin-left:2px;padding:2px 9px 2px 8px;border-radius:999px;background:#2a1d00cc;border:1px solid #ffc93c;color:#ffe28a;font-size:11.5px;font-weight:800;letter-spacing:.4px;line-height:1.3;text-shadow:none;box-shadow:0 0 8px #ffb30044}
 .bdg b{color:#fff3c4;font:700 12px/1 Silkscreen,monospace}.bdg b.clr{font:800 11.5px/1.3 system-ui,sans-serif;color:#7ff0ff;padding-right:6px;margin-right:1px;border-right:1px solid #ffc93c66}
-.ttl .note{line-height:1.5}.ttl .note>span:first-child{display:block;margin-bottom:5px}.ttl .note .bdg{margin-left:0}
+.bdg b.stg{color:#ffe28a}.bdg b.stg i{font-style:normal;opacity:.6;font-weight:700}.ttl .note{line-height:1.5}.ttl .note>span:first-child{display:block;margin-bottom:5px}.ttl .note .bdg{margin-left:0}
 .lang.lg2{margin:4px 0 12px;padding:4px;gap:0;background:#0a1240cc;border:2px solid #4fe3ff;border-radius:999px;box-shadow:0 0 12px #22d3ee66,inset 0 0 10px #22d3ee33}
 .lang.lg2 button{min-height:38px;min-width:104px;padding:0 18px;border-radius:999px;font-size:16px;font-weight:800;color:#c9d2ff;letter-spacing:.3px}
 .lang.lg2 button.sel{background:linear-gradient(#3b8cff,#0b4fe6);color:#fff;box-shadow:0 0 0 1px #6fb3ff,0 2px 8px #0b4fe699,inset 0 1px 0 #ffffff55}
@@ -274,7 +274,7 @@ ko:{earth:'지구',sat:'위성',pause:'일시정지',padHint:'조종대를 돌�
   skip:'건너뛰기 ›',e1:'20번의 공습이 끝났습니다.',e2:'쏟아지던 유성우와 운석,<br>궤도를 가로막던 우주 쓰레기,<br>지구를 노리던 UFO와 외계 함대,<br>모든 것을 삼키던 블랙홀까지.',e3:'단 한 기의 수호 위성이<br>마지막 순간까지 궤도를 지켰습니다.',
   e4:'모든 위협으로부터<br>지구를 안전하게 지켜낸 당신에게<br>지구의 모든 인류가<br>깊은 고마움과 감사를 전합니다.',e5:'“고마워요, Orbit Guardian.”',eScore:'최종 점수',eTime:'지킨 시간',eKill:'격추',
   e6:'하지만 우주의 위협은 끝나지 않았습니다.<br><b style="color:#7fe6ff;font-weight:500">무한 모드</b>에서 당신의 한계에 도전해 보세요.',logoAlt:'Deepbluewhales Lab 로고',tryEndless:'무한 모드 도전',menu:'메뉴로',
-  sub:"Earth's Last Line of Defense",wave:'웨이브 모드',waveNote:'20웨이브 · 최종 보스를 잡으면 엔딩',clr:'클리어',bestL:'최고',endless:'무한 모드',endNote:'끝없이 버티기 · 모든 위협 등장',
+  sub:"Earth's Last Line of Defense",wave:'웨이브 모드',waveNote:'20웨이브 · 최종 보스를 잡으면 엔딩',clr:'클리어',bestL:'최고',stg:n=>`웨이브 ${n}`,endless:'무한 모드',endNote:'끝없이 버티기 · 모든 위협 등장',
   howT:'게임 설명',more:'더보기',
   how:[['조작',['하단 조종대를 돌리면 위성이 같은 방향으로 회전','조종대를 누르고 있는 동안 자동 발사 · 총알 무제한','왼쪽 아래 톱니바퀴에서 조종 감도 설정']],
     ['생존',['지구 HP와 위성 에너지 중 하나라도 0이 되면 게임 오버','위성이 맞거나 지구가 맞으면 위성 에너지 감소','노란 햇빛 구역에 있으면 위성 에너지 회복','화면 가장자리 화살표가 화면 밖에서 오는 위협 방향을 알려줘요']],
@@ -295,7 +295,7 @@ en:{earth:'Earth',sat:'Sat',pause:'Pause',padHint:'Turn the wheel to steer · ho
   skip:'Skip ›',e1:'The twentieth assault is over.',e2:'Raining meteors and asteroids,<br>space debris blocking the orbit,<br>UFOs and an alien fleet targeting Earth,<br>even the black holes that swallowed everything.',e3:'A single guardian satellite<br>held its orbit to the very end.',
   e4:'To you, who kept Earth safe<br>from every threat,<br>all of humanity sends<br>its deepest gratitude.',e5:'“Thank you, Orbit Guardian.”',eScore:'Final score',eTime:'Time defended',eKill:'Kills',
   e6:'But the threats from space never end.<br>Test your limits in <b style="color:#7fe6ff;font-weight:500">Endless Mode</b>.',logoAlt:'Deepbluewhales Lab logo',tryEndless:'Try Endless Mode',menu:'Main Menu',
-  sub:"Earth's Last Line of Defense",wave:'Wave Mode',waveNote:'20 waves · beat the final boss for the ending',clr:'Cleared',bestL:'BEST',endless:'Endless Mode',endNote:'Survive forever · every threat appears',
+  sub:"Earth's Last Line of Defense",wave:'Wave Mode',waveNote:'20 waves · beat the final boss for the ending',clr:'Cleared',bestL:'BEST',stg:n=>`WAVE ${n}`,endless:'Endless Mode',endNote:'Survive forever · every threat appears',
   howT:'How to play',more:'More',
   how:[['Controls',['Turn the wheel at the bottom and the satellite turns the same way','Hold the wheel to auto-fire · unlimited bullets','Set steering sensitivity with the gear at the bottom left']],
     ['Survival',['Game over if Earth HP or satellite energy hits 0','Hits on the satellite or on Earth drain satellite energy','Stay in the yellow sunlight zone to recharge satellite energy','Arrows on the screen edge show where off-screen threats are coming from']],
@@ -336,7 +336,7 @@ function title(){
   ov.classList.add('ttl');
   ov.innerHTML=`<div class="card"><div class="lang lg2" role="group" aria-label="Language"><button data-lang="ko" class="${LANG==='ko'?'sel':''}">한글</button><button data-lang="en" class="${LANG==='en'?'sel':''}">ENGLISH</button></div>
   <h1 style="margin:0"><img class="tlogo" src="assets/ui/title-logo.webp" width="800" height="295" alt="Orbit Guardian 360"></h1><p class="sub">${T('sub')}</p>
-  <button class="gb" data-act="wave"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg><span>${T('wave')}</span></button><p class="note"><span>${T('waveNote')}</span> <span class="bdg">${best.clear?`<b class="clr">★ ${T('clr')}</b>`:''}${T('bestL')} <b>${best.wave}</b></span></p>
+  <button class="gb" data-act="wave"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg><span>${T('wave')}</span></button><p class="note"><span>${T('waveNote')}</span> <span class="bdg">${best.clear?`<b class="clr">★ ${T('clr')}</b>`:best.stage?`<b class="clr stg">${T('stg',best.stage)}<i>/${MAXW}</i></b>`:''}${T('bestL')} <b>${best.wave}</b></span></p>
   <button class="gb cy" data-act="endless"><svg viewBox="0 0 36 18"><path d="M9 2.5a6.5 6.5 0 100 13c3.3 0 5.6-3 9-6.5 3.4-3.5 5.7-6.5 9-6.5a6.5 6.5 0 110 13c-3.3 0-5.6-3-9-6.5C14.6 5.5 12.3 2.5 9 2.5z" fill="none" stroke="currentColor" stroke-width="4"/></svg><span>${T('endless')}</span></button><p class="note"><span>${T('endNote')}</span> <span class="bdg">${T('bestL')} <b>${best.endless}</b></span></p>
   <details class="how hw2"><summary><svg class="bk" viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 3 5v13c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5V5c-4-.5-7 0-9 1.5zM12 6.5v13"/></svg><span class="tx">${T('howT')}</span><svg class="ch" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></summary><ul>${T('how').map(([h,it])=>`<li class="hg">${h}</li>`+it.map(x=>`<li>${x}</li>`).join('')).join('')}</ul></details></div>`;
   ov.hidden=false;
@@ -355,7 +355,7 @@ function finishEnding(){efin.hidden=false;endEl.querySelector('.roll').style.vis
 erin.addEventListener('animationend',finishEnding);$('eskip').addEventListener('click',finishEnding);
 efin.addEventListener('click',e=>{const b=e.target.closest('[data-end]');if(!b)return;endEl.hidden=true;if(b.dataset.end==='endless')start('endless');else title()});
 function gameOver(){
-  const m=S.mode,isBest=S.score>best[m];if(isBest){best[m]=S.score;try{localStorage.setItem('og-best',JSON.stringify(best))}catch(e){}}
+  const m=S.mode,isBest=S.score>best[m],newStg=m==='wave'&&S.wave>(best.stage||0);if(isBest)best[m]=S.score;if(newStg)best.stage=S.wave;if(isBest||newStg){try{localStorage.setItem('og-best',JSON.stringify(best))}catch(e){}}
   const mm=Math.floor(S.t/60),ss=String(Math.floor(S.t%60)).padStart(2,'0');
   ov.classList.remove('ttl');ov.innerHTML=`<div class="card"><div class="ttl">${S.cause==='sat'?T('satDead'):T('earthDead')}</div><p class="note">${isBest?T('newBest'):T('best')+' '+best[m]}</p>
   <div class="stats"><span>${T('score')}</span><b>${S.score}</b><span>${T('time')}</span><b>${mm}:${ss}</b>${m==='wave'?`<span>${T('reached')}</span><b>${S.wave}/${MAXW}</b>`:''}<span>${T('kills')}</span><b>${S.kills}</b><span>${T('gunLv')}</span><b>Lv${S.wl}</b></div>
