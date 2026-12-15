@@ -379,8 +379,14 @@ const SFX={
   big(){if(!auOK('big',.08))return;noise(.75,.38,'lowpass',2000,110);tone('sine',120,34,.6,.38);noise(.3,.08,'bandpass',3200,800,{at:.06,q:.7})},
   mega(){if(!auOK('mega',.3))return;noise(1.8,.5,'lowpass',1400,60);tone('sine',90,26,1.5,.5);tone('sawtooth',70,30,1.2,.12,{lp:300});
     [.25,.55,.9].forEach((d,i)=>{noise(.6,.3-i*.06,'lowpass',1800,120,{at:d});tone('sine',110,38,.5,.25,{at:d})})},
-  bomb(){if(!auOK('bomb',.3))return;noise(.3,.2,'bandpass',300,3500,{q:2});tone('sine',220,880,.28,.12);
-    noise(1.1,.48,'lowpass',2600,80,{at:.24});tone('sine',110,30,.9,.48,{at:.24});notes([1046,1318,1568],'triangle',.05,.5,.05,{at:.3})},
+  bomb(){if(!auOK('bomb',.3))return;const T0=.16;
+    noise(.17,.14,'bandpass',400,4200,{q:1.6});tone('sine',180,720,.16,.08);
+    noise(.05,.5,'highpass',1800,900,{at:T0});tone('square',180,60,.06,.25,{at:T0,lp:1600});
+    tone('sine',170,32,1.3,.62,{at:T0,bend:.7});noise(.9,.5,'lowpass',3000,90,{at:T0});
+    tone('sawtooth',112,72,1.9,.2,{at:T0+.02,a:.02,lp:900});tone('sawtooth',115,74,1.9,.17,{at:T0+.02,a:.02,lp:700,det:12});
+    tone('sine',56,44,2.2,.32,{at:T0+.05,a:.03});
+    [.22,.44,.68].forEach((d,i)=>noise(.5,.2*Math.pow(.55,i),'lowpass',900,120,{at:T0+d}));
+    noise(2.1,.08,'lowpass',500,60,{at:T0+.1,a:.2})},
   satHit(){if(!auOK('satHit',.12))return;tone('square',260,120,.16,.09,{lp:1800});noise(.12,.05,'highpass',2500,1200)},
   earthHit(){if(!auOK('earthHit',.12))return;tone('sine',95,38,.38,.36);noise(.3,.22,'lowpass',700,120)},
   overload(){if(!auOK('overload',.4))return;tone('sawtooth',900,90,.6,.2,{lp:2400});for(let i=0;i<5;i++)noise(.05,.2,'bandpass',3000+i*500,2000,{at:.05+i*.08,q:3})},
