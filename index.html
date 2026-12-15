@@ -407,17 +407,29 @@ const SFX={
   ui(){if(auOK('ui',.04))tone('triangle',1200,1600,.05,.08)},
   stopCharges(){for(const h of[...AU.charges])h.stop()}
 };
-/* music: loops from assets/audio/bgm-<name>.mp3 when the file exists; silent otherwise */
-const BGM_FILES={title:'bgm-title',game:'bgm-game',boss:'bgm-boss',ending:'bgm-ending'};
+/* music: assets/audio/*.mp3. title doubles as the ending; four gameplay tracks play through in a shuffled order; mothership and final boss have their own loops */
+const BGM_FILES={title:'bgm-title',ending:'bgm-title',g1:'bgm-game-1',g2:'bgm-game-2',g3:'bgm-game-3',g4:'bgm-game-4',mother:'bgm-mothership',final:'bgm-final-boss'};
+const BGM_LOOP={title:1,mother:1,final:1};
+AU.order=['g1','g2','g3','g4'];AU.gi=0;
+function bgmShuffle(){const last=AU.order[AU.gi%4],o=['g1','g2','g3','g4'];for(let i=3;i>0;i--){const j=Math.random()*(i+1)|0;[o[i],o[j]]=[o[j],o[i]]}
+  if(o[0]===last){[o[0],o[1]]=[o[1],o[0]]}AU.order=o;AU.gi=0;for(const k of o){const tr=AU.tracks[k];if(tr&&tr.el)try{tr.el.pause();tr.el.currentTime=0}catch(e){}}}
+function bgmGameKey(){for(let i=0;i<4;i++){const k=AU.order[(AU.gi+i)%4],tr=AU.tracks[k];if(!tr||!tr.dead){AU.gi=(AU.gi+i)%4;return k}}return null}
+function bgmNext(){AU.gi=(AU.gi+1)%4;const k=bgmGameKey();if(k){const tr=bgmTrack(k);try{tr.el.currentTime=0}catch(e){}}if(AU.cur&&AU.cur[0]==='g')bgmPlay(k)}
 function bgmTrack(n){if(AU.tracks[n])return AU.tracks[n];const tr=AU.tracks[n]={el:null,g:null,ok:false};
-  const a=new Audio();a.loop=n!=='ending';a.preload='auto';a.crossOrigin='anonymous';a.src='assets/audio/'+BGM_FILES[n]+'.mp3';
-  a.addEventListener('canplay',()=>{tr.ok=true;if(AU.cur===n&&AU.ctx&&AU.ctx.state==='running')a.play().catch(()=>{})},{once:true});
-  a.addEventListener('error',()=>{tr.ok=false;tr.dead=true});
+  const a=new Audio();a.loop=!!BGM_LOOP[n];a.preload='auto';a.src='assets/audio/'+BGM_FILES[n]+'.mp3';
+  a.addEventListener('canplay',()=>{tr.ok=true;if(AU.cur===n&&AU.ctx&&AU.ctx.state==='running'&&!paused)a.play().catch(()=>{})},{once:true});
+  a.addEventListener('error',()=>{tr.ok=false;tr.dead=true;if(AU.cur===n&&n[0]==='g')bgmNext()});
+  if(n[0]==='g'){a.addEventListener('ended',()=>{if(AU.cur===n)bgmNext()});
+    a.addEventListener('timeupdate',()=>{if(!tr.pre&&a.duration&&a.duration-a.currentTime<25){tr.pre=1;const k=AU.order[(AU.order.indexOf(n)+1)%4];bgmTrack(k)}})}
   tr.el=a;if(AU.ctx){try{const src=AU.ctx.createMediaElementSource(a);tr.g=AU.ctx.createGain();tr.g.gain.value=0;src.connect(tr.g);tr.g.connect(AU.bgm)}catch(e){}}
   return tr}
-function bgmPlay(n,force){AU.want=n;if(!AU.ctx)return;if(n==='boss'&&bgmTrack('boss').dead)n='game';if(!force&&AU.cur===n)return;const t=AU.ctx.currentTime,prev=AU.cur;AU.cur=n;
+function bgmPlay(n,force){AU.want=n;if(!AU.ctx)return;
+  if(n==='game')n=bgmGameKey();
+  if(n==='final'&&bgmTrack('final').dead)n='mother';if(n==='mother'&&bgmTrack('mother').dead)n=bgmGameKey();
+  if(!force&&AU.cur===n)return;const t=AU.ctx.currentTime,prev=AU.cur;AU.cur=n;
   if(prev&&AU.tracks[prev]){const p=AU.tracks[prev];if(p.g){p.g.gain.cancelScheduledValues(t);p.g.gain.setTargetAtTime(0,t,.35)}setTimeout(()=>{if(AU.cur!==prev)try{p.el.pause()}catch(e){}},1600)}
-  if(!n)return;const tr=bgmTrack(n);if(tr.dead)return;if(n==='ending'||prev!==n)try{tr.el.currentTime=0}catch(e){}
+  if(!n)return;const tr=bgmTrack(n);if(tr.dead)return;
+  if(n[0]!=='g'&&prev!==n)try{tr.el.currentTime=0}catch(e){}
   if(tr.g){tr.g.gain.cancelScheduledValues(t);tr.g.gain.setTargetAtTime(1,t,.4)}
   if(!paused)tr.el.play().catch(()=>{})}
 
@@ -434,7 +446,7 @@ function title(){SFX.stopCharges();bgmPlay('title');
 }
 function start(mode){
   S={mode,t:0,wave:1,wt:0,brk:0,hp:100,en:100,a:-Math.PI/2,wl:1,cd:0,sh:0,score:0,kills:0,bomb:0,blast:0,load:0,D:[],win:0,winT:0,bh:6,gt:rnd(40,70),green:0,E:[],B:[],P:[],R:[],mf:0,U:[],L:[],sun:rnd(0,TAU),sp:1.2,su:3.5,uf:14,bt:120,rt:8,boss:0,rain:null,seen:{},shake:0,flash:0,hurt:0,low:0,dead:0,shown:0};
-  paused=false;ov.hidden=true;auPause(false);SFX.stopCharges();bgmPlay('game');toast(mode==='wave'?'WAVE 1/20':T('endlessStart'));
+  paused=false;ov.hidden=true;auPause(false);SFX.stopCharges();bgmShuffle();bgmPlay('game');toast(mode==='wave'?'WAVE 1/20':T('endlessStart'));
 }
 function pause(){if(!S||S.dead)return;paused=true;auPause(true);ov.classList.remove('ttl');ov.innerHTML=`<div class="card"><div class="ttl px" style="color:var(--en)">PAUSE</div><button class="big" data-act="resume">${T('resume')}</button><button class="big alt" data-act="menu">${T('menu')}</button></div>`;ov.hidden=false}
 const endEl=$('end'),erin=$('erin'),efin=$('efin');
@@ -557,7 +569,7 @@ function update(dt){
     if(S.brk>0){S.brk-=dt;if(S.brk<=0){S.wave++;S.wt=0;toast(S.wave===MAXW?'FINAL WAVE 20/20':'WAVE '+S.wave+'/'+MAXW);if(S.wave>=18&&S.wave<MAXW){banner('#ff4d6d',T('danger',S.wave),T('dangerD'));SFX.alarm()}if(S.wave%5===0)spawnBoss(S.wave,S.wave===MAXW)}}
     else if(!S.win){S.wt+=dt;if(S.boss||S.wave===MAXW)S.wt=Math.min(S.wt,29.5);if(S.wt>=30){S.brk=3.5;const b=300*S.wave;S.score+=b;toast(T('waveClear',b));SFX.clear()}}}
   if(S.win){S.winT+=dt;S.E=[];S.rain=null;fx(dt);if(S.winT>3.2&&!S.shown){S.shown=1;showEnding()}return}
-  bgmPlay(S.boss?'boss':'game');
+  bgmPlay(S.boss?(S.E.some(e=>e.k==='M'&&e.fin)?'final':'mother'):'game');
   const d=D();
   if(S.mode==='endless'){S.bt-=dt;if(S.bt<=0&&!S.boss){S.bt=120;spawnBoss(d)}}
   const dir=(keys.r?1:0)-(keys.l?1:0);
