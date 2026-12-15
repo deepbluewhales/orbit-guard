@@ -63,12 +63,18 @@ button:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
 #coach{position:absolute;inset:0;z-index:8;touch-action:none}#coach[hidden]{display:none}
 .cdim{position:absolute;inset:0;background:#04071acc}
 .cspot{position:absolute;border-radius:16px;box-shadow:0 0 0 3000px #04071ac2,0 0 0 2px #4fe3ff,0 0 18px 4px #4fe3ffaa;animation:cpulse 1.3s ease-in-out infinite;pointer-events:none}.cspot.rnd{border-radius:50%}
+.cspot.hot{box-shadow:0 0 0 3000px #04071ac2,0 0 0 3px #ffd84a,0 0 0 7px #ffd84a55,0 0 26px 8px #ffb000aa;animation:chot 1s ease-in-out infinite}
+@keyframes chot{50%{box-shadow:0 0 0 3000px #04071ac2,0 0 0 4px #fff3a0,0 0 0 11px #ffd84a44,0 0 34px 12px #ffb000cc;transform:scale(1.08)}}
+.carr.up{margin:14px 0 0 -11px;border-top:11px solid transparent;border-bottom:16px solid #ffd84a;animation-direction:alternate-reverse}
+.carr{position:absolute;width:0;height:0;margin:-30px 0 0 -11px;border:11px solid transparent;border-top:16px solid #ffd84a;filter:drop-shadow(0 0 6px #ffb000);animation:cbob .6s ease-in-out infinite alternate;pointer-events:none}
+@keyframes cbob{to{transform:translateY(7px)}}
+.clens{float:left;width:88px;height:88px;margin:0 12px 4px 0;border-radius:50%;border:3px solid #ffd84a;box-shadow:0 0 14px #ffb00088;background:#050816}
 @keyframes cpulse{50%{box-shadow:0 0 0 3000px #04071ac2,0 0 0 3px #a9f4ff,0 0 28px 8px #4fe3ffcc}}
 .ccard{position:absolute;padding:14px 16px 10px;background:linear-gradient(#141c4a,#0b1030);border:1.5px solid #4fe3ff;border-radius:16px;box-shadow:0 10px 30px #000a,0 0 16px #22d3ee55;text-align:left;animation:cin .25s ease-out}
 @keyframes cin{from{opacity:0;transform:translateY(8px)}}
 .ccard b{display:block;font:800 17px/1.3 'Noto Sans KR',system-ui,sans-serif;color:#7ff0ff;margin-bottom:6px}
 .ccard p{margin:0;font:500 14px/1.55 system-ui,sans-serif;color:#e8ecff;word-break:keep-all}.ccard p i{font-style:normal}
-.cbtn{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+.cbtn{clear:both;display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
 .cbtn button{min-height:38px;padding:0 16px;border-radius:999px;font:700 14px/1 system-ui,sans-serif;border:0;cursor:pointer}
 .cbtn .cg{background:transparent;color:#aab3e0;border:1px solid #3a4580}.cbtn .cp{background:linear-gradient(#ffe066,#ffb000);color:#16193b;box-shadow:0 3px 0 #c45d00}
 .cnever{display:block;margin:8px auto 0;padding:4px 8px;min-height:0;background:none;border:0;color:#8a93c4;font:500 12px/1 system-ui,sans-serif;text-decoration:underline;cursor:pointer}
@@ -545,17 +551,20 @@ function tutShow(key,tgt){const tx=L().tut[key];if(!tx)return;S.tut.seen[key]=1;
   keys.l=keys.r=keys.f=0;if(touch.id!==null){touch.id=null;fing.hidden=true;padEl.classList.remove('on')}
   const ar=appEl.getBoundingClientRect(),sr=cv.getBoundingClientRect(),k=sr.width/W;let spot=null;
   if(tgt&&tgt.el){const e=document.querySelector(tgt.el);if(e){const r=e.getBoundingClientRect(),p=tgt.pad||6;spot={x:r.left-ar.left-p,y:r.top-ar.top-p,w:r.width+p*2,h:r.height+p*2,round:tgt.round}}}
-  else if(tgt){const rr=Math.max(16,tgt.r*k);spot={x:sr.left-ar.left+tgt.x*k-rr,y:sr.top-ar.top+tgt.y*k-rr,w:rr*2,h:rr*2,round:1}}
+  else if(tgt){const rr=Math.max(22,tgt.r*k*1.25);spot={x:sr.left-ar.left+tgt.x*k-rr,y:sr.top-ar.top+tgt.y*k-rr,w:rr*2,h:rr*2,round:1,hot:1}}
   const intro=key==='intro',last=!!tx[2];
-  coachEl.innerHTML=(spot?`<div class="cspot${spot.round?' rnd':''}" style="left:${spot.x}px;top:${spot.y}px;width:${spot.w}px;height:${spot.h}px"></div>`:'<div class="cdim"></div>')+
-    `<div class="ccard"><b>${tx[0]}</b><p>${tx[1]}</p><div class="cbtn">`+
+  const lens=spot&&spot.hot&&!tgt.nolens;
+  coachEl.innerHTML=(spot?`<div class="cspot${spot.round?' rnd':''}${spot.hot?' hot':''}" style="left:${spot.x}px;top:${spot.y}px;width:${spot.w}px;height:${spot.h}px"></div>`:'<div class="cdim"></div>')+
+    (spot&&spot.hot?`<div class="carr" style="left:${spot.x+spot.w/2}px;top:${spot.y}px" data-y2="${spot.y+spot.h}"></div>`:'')+
+    `<div class="ccard">${lens?'<canvas class="clens" width="176" height="176"></canvas>':''}<b>${tx[0]}</b><p>${tx[1]}</p><div class="cbtn">`+
     (intro?`<button class="cg" data-c="skip">${T('tutSkip')}</button><button class="cp" data-c="go">${T('tutStart')}</button>`
           :`<button class="cg" data-c="skip">${T('tutSkip')}</button><button class="cp" data-c="go">${T('tutOk')}</button>`)+
     `</div><button class="cnever" data-c="never">${T('tutNever')}</button></div>`;
-  coachEl.hidden=false;const card=coachEl.querySelector('.ccard'),ah=ar.height,cw=Math.min(330,ar.width-24);card.style.width=cw+'px';card.style.left=(ar.width-cw)/2+'px';
+  coachEl.hidden=false;if(lens){const lc=coachEl.querySelector('.clens'),g=lc.getContext('2d'),sz=(tgt.z||tgt.r*2.6)*SC;g.fillStyle='#050816';g.fillRect(0,0,176,176);g.imageSmoothingQuality='high';try{g.drawImage(cv,tgt.x*SC-sz/2,tgt.y*SC-sz/2,sz,sz,0,0,176,176)}catch(e){}}
+  const card=coachEl.querySelector('.ccard'),ah=ar.height,cw=Math.min(330,ar.width-24);card.style.width=cw+'px';card.style.left=(ar.width-cw)/2+'px';
   if(!spot){card.style.top=Math.max(80,ah*.3)+'px'}
   else if(spot.y+spot.h/2<ah*.5){card.style.top=Math.min(ah-card.offsetHeight-12,spot.y+spot.h+16)+'px'}
-  else{card.style.top=Math.max(8,spot.y-card.offsetHeight-16)+'px'}
+  else{card.style.top=Math.max(8,spot.y-card.offsetHeight-16)+'px';const a=coachEl.querySelector('.carr');if(a){a.classList.add('up');a.style.top=a.dataset.y2+'px'}}
   SFX.ui()}
 function tutClose(how){coachEl.hidden=true;coachEl.innerHTML='';if(!S)return;S.hold=0;S.tut.cool=.7;
   if(how==='skip'||how==='never'){S.tut.on=false;if(how==='never'){cfg.tut=0;saveCfg()}toast(T(how==='never'?'tutOffSaved':'tutOff'))}}
@@ -566,14 +575,14 @@ function tutCheck(dt){if(!tutOn()||S.hold||S.dead||S.win)return;const t=S.tut;if
   if(!sn.intro)return tutShow('intro');
   if(!sn.ctrl)return tutShow('ctrl',{el:'#dial',pad:4,round:1});
   if(!sn.hud)return tutShow('hud',{el:'#hud',pad:2});
-  if(!sn.sun&&S.t>.4)return tutShow('sun',{x:CX+Math.cos(S.sun)*RO,y:CY+Math.sin(S.sun)*RO,r:17});
+  if(!sn.sun&&S.t>.4)return tutShow('sun',{x:CX+Math.cos(S.sun)*RO,y:CY+Math.sin(S.sun)*RO,r:17,nolens:1});
   for(const e of S.E){if(e.dead||!inView(e,10))continue;
-    if(e.k==='s'&&!sn.s&&e.r<RSP-30)return tutShow('s',{x:e.x,y:e.y,r:9});
-    if(e.k==='b'&&!sn.b)return tutShow('b',{x:e.x,y:e.y,r:12});
-    if(e.k==='g'&&!sn.g)return tutShow('g',{x:e.x,y:e.y,r:12});
-    if(e.k==='h'&&!sn.h&&e.r<=e.tr+2)return tutShow('h',{x:e.x,y:e.y,r:26});
-    if((e.k==='u'||e.k==='M')&&e.ch>0&&!sn.lz)return tutShow('lz',{x:e.x,y:e.y,r:e.k==='M'?(e.fin?34:26):14})}
-  for(const u of S.U){if(u.w<=0&&!sn.sup){const x=CX+Math.cos(u.a)*u.r,y=CY+Math.sin(u.a)*u.r;return tutShow('sup',{x,y,r:11})}}
+    if(e.k==='s'&&!sn.s&&e.r<RSP-30)return tutShow('s',{x:e.x,y:e.y,r:9,z:9});
+    if(e.k==='b'&&!sn.b)return tutShow('b',{x:e.x,y:e.y,r:12,z:14});
+    if(e.k==='g'&&!sn.g)return tutShow('g',{x:e.x,y:e.y,r:12,z:12});
+    if(e.k==='h'&&!sn.h&&e.r<=e.tr+2)return tutShow('h',{x:e.x,y:e.y,r:26,z:44});
+    if((e.k==='u'||e.k==='M')&&e.ch>0&&!sn.lz)return tutShow('lz',{x:e.x,y:e.y,r:e.k==='M'?(e.fin?34:26):14,z:e.k==='M'?(e.fin?70:52):22})}
+  for(const u of S.U){if(u.w<=0&&!sn.sup){const x=CX+Math.cos(u.a)*u.r,y=CY+Math.sin(u.a)*u.r;return tutShow('sup',{x,y,r:11,z:12})}}
   if(S.wl>=2&&!sn.wpn)return tutShow('wpn',{el:'#buff',pad:6});
   if(S.load>=45&&!sn.load)return tutShow('load',{el:'#buff',pad:6});
   if(S.bomb>=100&&!sn.bomb)return tutShow('bomb',{el:'#bomb',pad:2,round:1});
