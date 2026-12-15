@@ -60,6 +60,19 @@ button:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 #ov{position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;overflow-y:auto;background:#060a1ce0;padding:20px 16px max(20px,env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch;touch-action:pan-y}
 #ov[hidden]{display:none}
+#coach{position:absolute;inset:0;z-index:8;touch-action:none}#coach[hidden]{display:none}
+.cdim{position:absolute;inset:0;background:#04071acc}
+.cspot{position:absolute;border-radius:16px;box-shadow:0 0 0 3000px #04071ac2,0 0 0 2px #4fe3ff,0 0 18px 4px #4fe3ffaa;animation:cpulse 1.3s ease-in-out infinite;pointer-events:none}.cspot.rnd{border-radius:50%}
+@keyframes cpulse{50%{box-shadow:0 0 0 3000px #04071ac2,0 0 0 3px #a9f4ff,0 0 28px 8px #4fe3ffcc}}
+.ccard{position:absolute;padding:14px 16px 10px;background:linear-gradient(#141c4a,#0b1030);border:1.5px solid #4fe3ff;border-radius:16px;box-shadow:0 10px 30px #000a,0 0 16px #22d3ee55;text-align:left;animation:cin .25s ease-out}
+@keyframes cin{from{opacity:0;transform:translateY(8px)}}
+.ccard b{display:block;font:800 17px/1.3 'Noto Sans KR',system-ui,sans-serif;color:#7ff0ff;margin-bottom:6px}
+.ccard p{margin:0;font:500 14px/1.55 system-ui,sans-serif;color:#e8ecff;word-break:keep-all}.ccard p i{font-style:normal}
+.cbtn{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+.cbtn button{min-height:38px;padding:0 16px;border-radius:999px;font:700 14px/1 system-ui,sans-serif;border:0;cursor:pointer}
+.cbtn .cg{background:transparent;color:#aab3e0;border:1px solid #3a4580}.cbtn .cp{background:linear-gradient(#ffe066,#ffb000);color:#16193b;box-shadow:0 3px 0 #c45d00}
+.cnever{display:block;margin:8px auto 0;padding:4px 8px;min-height:0;background:none;border:0;color:#8a93c4;font:500 12px/1 system-ui,sans-serif;text-decoration:underline;cursor:pointer}
+.tuton{display:block;margin:10px auto 2px;min-height:34px;padding:0 16px;border-radius:999px;background:#0a1240;border:1.5px solid #4fe3ff;color:#bff6ff;font:700 13px/1 system-ui,sans-serif}
 #ov.ttl{background:#0a0d33 url(assets/ui/title-bg.webp) no-repeat;background-size:auto calc(100% + 120px);background-position:right 30% bottom -120px;padding-top:max(clamp(16px,6.5vh,64px),env(safe-area-inset-top))}
 #ov.ttl .card{margin:0 auto auto;width:min(360px,100%)}
 @media (max-height:740px){#ov.ttl{background-size:auto calc(100% + 250px);background-position:right 30% bottom -250px}}
@@ -212,6 +225,7 @@ details.how{margin:16px 0 0;text-align:left;background:#0b1026aa;border:2px soli
 #fing[hidden]{display:none}
 </style>
 <div id="fing" hidden></div>
+<div id="coach" hidden></div>
 <div id="ov"></div>
 <style>
 #end{position:absolute;inset:0;z-index:20;overflow:hidden;background:#02040d;color:#f1f4ff}
@@ -292,7 +306,7 @@ ko:{earth:'지구',sat:'위성',pause:'일시정지',padHint:'조종대를 돌�
   finalBoss:'최종 보스: 외계 기함 출현!',finalBossD:'격파하면 지구를 지켜낼 수 있어요',mother:'모선 출현!',motherD:'격파하면 보급품을 떨궈요',satLow:'위성 에너지 위험! 햇빛 구역으로',
   finalKill:'최종 보스 격파! +5000',finalKillD:'지구를 지켜냈어요!',motherKill:'모선 격파! +2000',motherKillD:'보급품이 올라와요',bombReady:'광역 폭탄 준비 완료!',bombReadyD:'오른쪽 아래 버튼을 눌러 발사',
   noThreat:'화면에 위협이 없어요 · 아껴둘게요',bombHit:n=>`위협 ${n}개에 3씩 피해`,danger:w=>`위험 구간 ${w}/20`,dangerD:'적이 훨씬 많고 강해져요',waveClear:b=>'웨이브 클리어 +'+b,
-  rain:'유성우 경보',rainD:'빨간 표시 방향에서 쏟아져요',holeGone:'블랙홀이 사라졌어요',holeT:'⚠ 블랙홀 출현',holeD:'총알을 빨아들여요 · 광역 폭탄으로 제거',lzT:'레이저 충전 중!',lzD:'충전 중에 맞추거나 위성으로 막으세요',lzCut:'레이저 차단!',lzBlock:'위성이 레이저를 막았어요',satHit:'위성 피격!',holeAte:'블랙홀이 보급품을 삼켰어요',supLost:'보급품이 우주로 날아갔어요',
+  rain:'유성우 경보',rainD:'빨간 표시 방향에서 쏟아져요',holeGone:'블랙홀이 사라졌어요',tut:{intro:['튜토리얼','플레이하면서 꼭 알아야 할 것들을 그때그때 알려드릴게요. 설명이 나오는 동안 게임은 잠깐 멈춰요.'],ctrl:['조종대','조종대를 돌리면 위성이 지구 둘레를 돌아요. 누르고 있는 동안 위성이 바깥쪽으로 자동 발사해요. 총알은 무제한이에요.'],hud:['지구 HP와 위성 에너지','초록 막대는 지구, 노란 막대는 위성이에요. 둘 중 하나라도 0이 되면 게임 오버예요.'],sun:['햇빛 구역','위성이 이 빛나는 구역에 있으면 위성 에너지가 빠르게 차요. 광역 폭탄 게이지도 더 빨리 차요.'],s:['작은 유성','작은 유성은 지구 대기권에 닿으면 타서 사라져요. 하지만 위성에 부딪히면 위성 에너지가 깎이고 부하가 올라요. 피하거나 쏘세요.'],b:['운석','운석이 지구에 떨어지면 큰 피해를 줘요. 여러 번 맞춰서 부수세요. 부서지면 작은 유성 2개로 쪼개져요.'],sup:['보급품','지구에서 보급 캡슐이 올라와요. 위성을 캡슐 쪽으로 가져가면 받아요.<br><i style="color:#ffd84a">●</i> 위성 에너지 · <i style="color:#4cc26a">●</i> 지구 수리 · <i style="color:#ff9a3c">●</i> 무기 강화 · <i style="color:#7fe6ff">●</i> 보호막'],wpn:['무기 레벨업','무기 강화를 받을 때마다 샷이 바뀌어요.<br>싱글 → 래피드(빠르게) → 트리플(3방향) → 헤비 트리플(2배 피해) → 스프레드(5방향)<br>대신 Lv.2부터는 쏘는 동안 부하가 쌓여요.'],load:['부하','쏘는 동안이나 위협에 부딪히면 부하가 쌓여요. 100%가 되면 부품이 떨어져 나가며 무기 레벨이 한 단계 내려가요. 잠깐 손을 떼면 식어요.'],lz:['레이저 충전 중!','UFO와 모선은 멈춰서 레이저를 충전한 뒤 쏴요. 충전 중에 맞추면 레이저가 취소돼요. 위성으로 가로막으면 지구 대신 위성이 맞아요.'],bomb:['광역 폭탄 준비 완료','이 버튼을 누르면 화면 속 모든 위협에 큰 피해를 줘요. 격추하거나 햇빛을 받으면 다시 차요. 블랙홀은 광역 폭탄으로만 없앨 수 있어요.'],g:['우주 씨앗','쏘지 말고 위성으로 받으세요! 받으면 지구 HP가 15 회복돼요. 총알에 맞으면 깨져요.'],h:['블랙홀','총알과 보급품을 빨아들이고 위성을 끌어당겨요. 총알로는 못 없애요. 광역 폭탄을 쓰거나 저절로 사라질 때까지 버티세요.']},tutSkip:'건너뛰기',tutStart:'시작하기',tutOk:'알겠어요',tutNever:'다시 보지 않기',tutOff:'튜토리얼을 건너뛰었어요',tutOffSaved:'튜토리얼을 껐어요 · 게임 설명에서 다시 켤 수 있어요',tutOn:'튜토리얼 다시 켜기',tutOnDone:'다음 게임부터 튜토리얼이 나와요 ✓',holeT:'⚠ 블랙홀 출현',holeD:'총알을 빨아들여요 · 광역 폭탄으로 제거',lzT:'레이저 충전 중!',lzD:'충전 중에 맞추거나 위성으로 막으세요',lzCut:'레이저 차단!',lzBlock:'위성이 레이저를 막았어요',satHit:'위성 피격!',holeAte:'블랙홀이 보급품을 삼켰어요',supLost:'보급품이 우주로 날아갔어요',
   supn:{e:'에너지 팩',h:'수리 키트',w:'무기 업그레이드',s:'보호막'},gname:['','싱글 샷','래피드 샷','트리플 샷','헤비 트리플','스프레드 샷'],wdesc:['','단발','연사 속도 업','3방향 확산탄','확산탄 + 공격력 2배','5방향 확산탄'],
   supE:'위성 에너지 +50',supH:'지구 HP +20',cooled:' · 부하 해소',maxed:'이미 최대 · +200점',supS:'12초 동안 두 번째 방어선',
   seedT:'우주 씨앗 발견!',seedD:'받으면 지구 HP +15 · 쏘면 깨져요',seedGot:'지구 복원!',seedGotD:'우주 씨앗 · 지구 HP +15',seedBroke:'우주 씨앗이 깨졌어요',seedMiss:'우주 씨앗을 놓쳤어요',
@@ -313,7 +327,7 @@ en:{earth:'Earth',sat:'Sat',pause:'Pause',padHint:'Turn the wheel to steer · ho
   finalBoss:'Final boss: Alien flagship!',finalBossD:'Destroy it to save Earth',mother:'Mothership incoming!',motherD:'Destroy it to get supplies',satLow:'Satellite energy low! Get to the sunlight',
   finalKill:'Final boss destroyed! +5000',finalKillD:'You saved Earth!',motherKill:'Mothership destroyed! +2000',motherKillD:'Supplies are on the way',bombReady:'Area bomb ready!',bombReadyD:'Tap the bottom-right button to fire',
   noThreat:'No threats on screen · saving it',bombHit:n=>`${n} threats hit for 3 damage`,danger:w=>`Danger zone ${w}/20`,dangerD:'More and stronger enemies',waveClear:b=>'Wave clear +'+b,
-  rain:'Meteor shower',rainD:'Incoming from the red marker',holeGone:'The black hole vanished',holeT:'⚠ Black hole!',holeD:'Swallows bullets · remove it with an area bomb',lzT:'Laser charging!',lzD:'Hit it while charging, or block it with your satellite',lzCut:'Laser cancelled!',lzBlock:'Satellite blocked the laser',satHit:'Satellite hit!',holeAte:'A black hole swallowed the supplies',supLost:'Supplies drifted into space',
+  rain:'Meteor shower',rainD:'Incoming from the red marker',holeGone:'The black hole vanished',tut:{intro:['Tutorial','I will point things out as they come up while you play. The game pauses while a tip is on screen.'],ctrl:['Steering wheel','Turn the wheel to move the satellite around Earth. Hold it to auto-fire outward. Ammo is unlimited.'],hud:['Earth HP and satellite energy','The green bar is Earth, the yellow bar is your satellite. If either hits 0, the game is over.'],sun:['Sunlight zone','While the satellite sits in this glowing zone, its energy refills fast and the area bomb charges faster.'],s:['Small meteor','Small meteors burn up in the atmosphere. But if one hits your satellite, it drains energy and adds load. Dodge it or shoot it.'],b:['Asteroid','Asteroids hit Earth hard. Shoot them several times to break them. They split into two small meteors.'],sup:['Supplies','Supply capsules launch from Earth. Move your satellite onto one to collect it.<br><i style="color:#ffd84a">●</i> Energy · <i style="color:#4cc26a">●</i> Earth repair · <i style="color:#ff9a3c">●</i> Weapon up · <i style="color:#7fe6ff">●</i> Shield'],wpn:['Weapon level up','Each weapon upgrade changes your shot.<br>Single → Rapid (faster) → Triple (3-way) → Heavy Triple (2× damage) → Spread (5-way)<br>From Lv.2, firing builds up load.'],load:['Load','Firing and getting hit build up load. At 100% a part breaks off and your weapon drops a level. Let go for a moment to cool it down.'],lz:['Laser charging!','UFOs and motherships stop to charge before firing. Hit them while charging to cancel the laser. Block the beam with your satellite to protect Earth.'],bomb:['Area bomb ready','Tap this to hit every threat on screen hard. It recharges as you shoot things down and sit in sunlight. Only an area bomb removes a black hole.'],g:['Cosmic Seed','Catch it with your satellite instead of shooting it! It restores 15 Earth HP. A bullet will break it.'],h:['Black hole','Swallows bullets and supplies and pulls your satellite in. Bullets cannot destroy it. Use an area bomb or wait for it to fade.']},tutSkip:'Skip',tutStart:'Start',tutOk:'Got it',tutNever:"Don't show again",tutOff:'Tutorial skipped',tutOffSaved:'Tutorial turned off · turn it back on in How to play',tutOn:'Turn tutorial back on',tutOnDone:'Tutorial will show next game ✓',holeT:'⚠ Black hole!',holeD:'Swallows bullets · remove it with an area bomb',lzT:'Laser charging!',lzD:'Hit it while charging, or block it with your satellite',lzCut:'Laser cancelled!',lzBlock:'Satellite blocked the laser',satHit:'Satellite hit!',holeAte:'A black hole swallowed the supplies',supLost:'Supplies drifted into space',
   supn:{e:'Energy pack',h:'Repair kit',w:'Weapon upgrade',s:'Shield'},gname:['','Single Shot','Rapid Shot','Triple Shot','Heavy Triple','Spread Shot'],wdesc:['','single fire','faster fire rate','3-way spread','spread + double damage','5-way spread'],
   supE:'Satellite energy +50',supH:'Earth HP +20',cooled:' · load cleared',maxed:'Already maxed · +200 pts',supS:'Second defense line for 12s',
   seedT:'Cosmic Seed spotted!',seedD:"Catch it: Earth HP +15 · Don't shoot it",seedGot:'Earth restored!',seedGotD:'Cosmic Seed · Earth HP +15',seedBroke:'The Cosmic Seed shattered',seedMiss:'The Cosmic Seed was lost',
@@ -448,19 +462,19 @@ function bgmPlay(n,force){AU.want=n;if(!AU.ctx)return;
   if(!paused)tr.el.play().catch(()=>{})}
 
 
-function title(){SFX.stopCharges();bgmPlay('title');
+function title(){SFX.stopCharges();coachEl.hidden=true;coachEl.innerHTML='';bgmPlay('title');
   S=null;paused=false;$('buff').textContent='';
   ov.classList.add('ttl');
   ov.innerHTML=`<div class="card"><div class="trow"><div class="lang lg2" role="group" aria-label="Language"><button data-lang="ko" class="${LANG==='ko'?'sel':''}">한글</button><button data-lang="en" class="${LANG==='en'?'sel':''}">ENGLISH</button></div><button class="sndb" data-act="snd" aria-label="Music"><svg viewBox="0 0 24 24"><path class="spk" d="M4 9h4l5-4v14l-5-4H4z"/><path class="wv" d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12"/><path class="x" d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg></button></div>
   <h1 style="margin:0"><img class="tlogo" src="assets/ui/title-logo.webp" width="800" height="295" alt="Orbit Guardian 360"></h1><p class="sub">${T('sub')}</p>
   <button class="gb" data-act="wave"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg><span>${T('wave')}</span></button><p class="note"><span>${T('waveNote')}</span> <span class="bdg">${best.clear?`<b class="clr">★ ${T('clr')}</b>`:best.stage?`<b class="clr stg">${T('stg',best.stage)}<i>/${MAXW}</i></b>`:''}${T('bestL')} <b>${best.wave}</b></span></p>
   <button class="gb cy" data-act="endless"><svg viewBox="0 0 36 18"><path d="M9 2.5a6.5 6.5 0 100 13c3.3 0 5.6-3 9-6.5 3.4-3.5 5.7-6.5 9-6.5a6.5 6.5 0 110 13c-3.3 0-5.6-3-9-6.5C14.6 5.5 12.3 2.5 9 2.5z" fill="none" stroke="currentColor" stroke-width="4"/></svg><span>${T('endless')}</span></button><p class="note"><span>${T('endNote')}</span> <span class="bdg">${T('bestL')} <b>${best.endless}</b></span></p>
-  <details class="how hw2"><summary><svg class="bk" viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 3 5v13c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5V5c-4-.5-7 0-9 1.5zM12 6.5v13"/></svg><span class="tx">${T('howT')}</span><svg class="ch" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></summary><ul>${T('how').map(([h,it])=>`<li class="hg">${h}</li>`+it.map(x=>`<li>${x}</li>`).join('')).join('')}</ul></details></div>`;
+  <details class="how hw2"><summary><svg class="bk" viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 3 5v13c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5V5c-4-.5-7 0-9 1.5zM12 6.5v13"/></svg><span class="tx">${T('howT')}</span><svg class="ch" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></summary><ul>${T('how').map(([h,it])=>`<li class="hg">${h}</li>`+it.map(x=>`<li>${x}</li>`).join('')).join('')}${cfg.tut===0?`<li style="list-style:none"><button class="tuton" data-act="tuton">${T('tutOn')}</button></li>`:''}</ul></details></div>`;
   ov.hidden=false;
 }
 function start(mode){
   S={mode,t:0,wave:1,wt:0,brk:0,hp:100,en:100,a:-Math.PI/2,wl:1,cd:0,sh:0,score:0,kills:0,bomb:0,blast:0,load:0,D:[],win:0,winT:0,bh:6,gt:rnd(40,70),green:0,E:[],B:[],P:[],R:[],mf:0,U:[],L:[],sun:rnd(0,TAU),sp:1.2,su:3.5,uf:14,bt:120,rt:8,boss:0,rain:null,seen:{},shake:0,flash:0,hurt:0,low:0,dead:0,shown:0};
-  paused=false;ov.hidden=true;auPause(false);SFX.stopCharges();bgmShuffle();bgmPlay('game');toast(mode==='wave'?'WAVE 1/20':T('endlessStart'));
+  S.tut={on:cfg.tut!==0,seen:{},cool:.35};S.hold=0;paused=false;ov.hidden=true;auPause(false);SFX.stopCharges();bgmShuffle();bgmPlay('game');toast(mode==='wave'?'WAVE 1/20':T('endlessStart'));
 }
 function pause(){if(!S||S.dead)return;paused=true;auPause(true);ov.classList.remove('ttl');ov.innerHTML=`<div class="card"><div class="ttl px" style="color:var(--en)">PAUSE</div><button class="big" data-act="resume">${T('resume')}</button><button class="big alt" data-act="menu">${T('menu')}</button></div>`;ov.hidden=false}
 const endEl=$('end'),erin=$('erin'),efin=$('efin');
@@ -481,6 +495,7 @@ function gameOver(){
 }
 ov.addEventListener('click',e=>{if(e.target.closest('button'))SFX.ui();const lg=e.target.closest('button[data-lang]');if(lg){LANG=lg.dataset.lang;cfg.lang=LANG;saveCfg();applyLang();title();return}const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
   if(a==='snd'){auInit();const on=b.classList.contains('on');if(on){cfg.bgmPrev=vol('bgm');cfg.bgmV=0}else if(vol('bgm')===0)cfg.bgmV=cfg.bgmPrev||.7;saveCfg();setTimeout(sndIcon,150);return}
+  if(a==='tuton'){delete cfg.tut;saveCfg();b.textContent=T('tutOnDone');b.disabled=true;return}
   if(a==='wave'||a==='endless')start(a);else if(a==='resume'){paused=false;ov.hidden=true;auPause(false)}else if(a==='menu')title()});
 $('pz').addEventListener('click',()=>{if(paused){paused=false;ov.hidden=true;auPause(false)}else pause()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&S&&!paused)pause()});
@@ -523,7 +538,47 @@ const MAXW=20,D=()=>S.mode==='wave'?S.wave:1+S.t/25,HARD=()=>S.mode==='wave'?Mat
 const satXY=()=>[CX+Math.cos(S.a)*RO,CY+Math.sin(S.a)*RO];
 
 const NEWT=new Proxy({},{get:(o,k)=>L().newt[k]});
-function first(k){if(S.seen[k]||!NEWT[k])return;S.seen[k]=1;banner('#ff4d6d',NEWT[k][0],NEWT[k][1])}
+/* ---------- in-play tutorial: the first time something matters, freeze, spotlight it, explain, continue ---------- */
+const coachEl=$('coach'),appEl=$('app');
+function tutOn(){return S&&S.tut&&S.tut.on}
+function tutShow(key,tgt){const tx=L().tut[key];if(!tx)return;S.tut.seen[key]=1;S.hold=key;
+  keys.l=keys.r=keys.f=0;if(touch.id!==null){touch.id=null;fing.hidden=true;padEl.classList.remove('on')}
+  const ar=appEl.getBoundingClientRect(),sr=cv.getBoundingClientRect(),k=sr.width/W;let spot=null;
+  if(tgt&&tgt.el){const e=document.querySelector(tgt.el);if(e){const r=e.getBoundingClientRect(),p=tgt.pad||6;spot={x:r.left-ar.left-p,y:r.top-ar.top-p,w:r.width+p*2,h:r.height+p*2,round:tgt.round}}}
+  else if(tgt){const rr=Math.max(16,tgt.r*k);spot={x:sr.left-ar.left+tgt.x*k-rr,y:sr.top-ar.top+tgt.y*k-rr,w:rr*2,h:rr*2,round:1}}
+  const intro=key==='intro',last=!!tx[2];
+  coachEl.innerHTML=(spot?`<div class="cspot${spot.round?' rnd':''}" style="left:${spot.x}px;top:${spot.y}px;width:${spot.w}px;height:${spot.h}px"></div>`:'<div class="cdim"></div>')+
+    `<div class="ccard"><b>${tx[0]}</b><p>${tx[1]}</p><div class="cbtn">`+
+    (intro?`<button class="cg" data-c="skip">${T('tutSkip')}</button><button class="cp" data-c="go">${T('tutStart')}</button>`
+          :`<button class="cg" data-c="skip">${T('tutSkip')}</button><button class="cp" data-c="go">${T('tutOk')}</button>`)+
+    `</div><button class="cnever" data-c="never">${T('tutNever')}</button></div>`;
+  coachEl.hidden=false;const card=coachEl.querySelector('.ccard'),ah=ar.height,cw=Math.min(330,ar.width-24);card.style.width=cw+'px';card.style.left=(ar.width-cw)/2+'px';
+  if(!spot){card.style.top=Math.max(80,ah*.3)+'px'}
+  else if(spot.y+spot.h/2<ah*.5){card.style.top=Math.min(ah-card.offsetHeight-12,spot.y+spot.h+16)+'px'}
+  else{card.style.top=Math.max(8,spot.y-card.offsetHeight-16)+'px'}
+  SFX.ui()}
+function tutClose(how){coachEl.hidden=true;coachEl.innerHTML='';if(!S)return;S.hold=0;S.tut.cool=.7;
+  if(how==='skip'||how==='never'){S.tut.on=false;if(how==='never'){cfg.tut=0;saveCfg()}toast(T(how==='never'?'tutOffSaved':'tutOff'))}}
+coachEl.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;e.stopPropagation();tutClose(b.dataset.c)});
+coachEl.addEventListener('pointerdown',e=>e.stopPropagation());
+const inView=(e,m)=>e.x>m&&e.x<W-m&&e.y>m&&e.y<VB-m;
+function tutCheck(dt){if(!tutOn()||S.hold||S.dead||S.win)return;const t=S.tut;if(t.cool>0){t.cool-=dt;return}const sn=t.seen;
+  if(!sn.intro)return tutShow('intro');
+  if(!sn.ctrl)return tutShow('ctrl',{el:'#dial',pad:4,round:1});
+  if(!sn.hud)return tutShow('hud',{el:'#hud',pad:2});
+  if(!sn.sun&&S.t>.4)return tutShow('sun',{x:CX+Math.cos(S.sun)*RO,y:CY+Math.sin(S.sun)*RO,r:17});
+  for(const e of S.E){if(e.dead||!inView(e,10))continue;
+    if(e.k==='s'&&!sn.s&&e.r<RSP-30)return tutShow('s',{x:e.x,y:e.y,r:9});
+    if(e.k==='b'&&!sn.b)return tutShow('b',{x:e.x,y:e.y,r:12});
+    if(e.k==='g'&&!sn.g)return tutShow('g',{x:e.x,y:e.y,r:12});
+    if(e.k==='h'&&!sn.h&&e.r<=e.tr+2)return tutShow('h',{x:e.x,y:e.y,r:26});
+    if((e.k==='u'||e.k==='M')&&e.ch>0&&!sn.lz)return tutShow('lz',{x:e.x,y:e.y,r:e.k==='M'?(e.fin?34:26):14})}
+  for(const u of S.U){if(u.w<=0&&!sn.sup){const x=CX+Math.cos(u.a)*u.r,y=CY+Math.sin(u.a)*u.r;return tutShow('sup',{x,y,r:11})}}
+  if(S.wl>=2&&!sn.wpn)return tutShow('wpn',{el:'#buff',pad:6});
+  if(S.load>=45&&!sn.load)return tutShow('load',{el:'#buff',pad:6});
+  if(S.bomb>=100&&!sn.bomb)return tutShow('bomb',{el:'#bomb',pad:2,round:1});
+}
+function first(k){if(S.seen[k]||!NEWT[k])return;S.seen[k]=1;if(tutOn()&&'sbh'.includes(k))return;banner('#ff4d6d',NEWT[k][0],NEWT[k][1])}
 function spawn(d){const a=rnd(0,TAU),r=RSP,pool=[['s',5],['b',Math.min(4,1.5+d*.3)]];
   const hd=HARD();if(d>=2)pool.push(['d',1.1]);if(d>=4)pool.push(['c',.6+hd*.3]);if(d>=6)pool.push(['k',1+hd*.5]);if(d>=7)pool.push(['a',.5+hd*.3]);
   let x=Math.random()*pool.reduce((s,p)=>s+p[1],0),k='s';for(const p of pool){x-=p[1];if(x<=0){k=p[0];break}}
@@ -581,6 +636,7 @@ function laser(e,dm){const[sx,sy]=satXY();
 
 function update(dt){
   if(S.dead){S.dead+=dt;S.shake=Math.max(S.shake,.15);fx(dt);if(S.dead>1.8&&!S.shown){S.shown=1;gameOver()}return}
+  if(S.hold)return;
   S.t+=dt;S.sun=(S.sun+.11*dt)%TAU;S.low-=dt;S.flash=Math.max(0,S.flash-dt);S.green=Math.max(0,(S.green||0)-dt);S.shake=Math.max(0,S.shake-dt);S.hurt=Math.max(0,S.hurt-dt);S.mf-=dt;
   if(S.mode==='wave'){
     if(S.brk>0){S.brk-=dt;if(S.brk<=0){S.wave++;S.wt=0;toast(S.wave===MAXW?'FINAL WAVE 20/20':'WAVE '+S.wave+'/'+MAXW);if(S.wave>=18&&S.wave<MAXW){banner('#ff4d6d',T('danger',S.wave),T('dangerD'));SFX.alarm()}if(S.wave%5===0)spawnBoss(S.wave,S.wave===MAXW)}}
@@ -606,7 +662,7 @@ function update(dt){
   const[sx,sy]=satXY(),guard=S.sh>0?RS:RA;
   for(const e of S.E){
     if(e.k==='u'||e.k==='M'){const orb=e.k==='M'?74:76;
-      if(e.r>orb)e.r-=e.v*dt;else{if(e.ch>0){e.ch-=dt;if(e.ch<=0){e.ch=0;if(e.cs){e.cs.stop();e.cs=null}e.ft=e.fin?rnd(2,2.8):e.k==='M'?rnd(3,4):rnd(2.6,3.6);laser(e,e.fin?9:e.k==='M'?7:4)}}else{e.a+=e.w*dt;e.ft-=dt;if(e.ft<=0){e.ch=e.ch0=e.fin?1.2:e.k==='M'?1.5:1.3;e.chh=0;e.cs=SFX.charge(e.ch0,e.k==='M');if(!S.seen.lz){S.seen.lz=1;banner('#ff4d6d',T('lzT'),T('lzD'))}}}
+      if(e.r>orb)e.r-=e.v*dt;else{if(e.ch>0){e.ch-=dt;if(e.ch<=0){e.ch=0;if(e.cs){e.cs.stop();e.cs=null}e.ft=e.fin?rnd(2,2.8):e.k==='M'?rnd(3,4):rnd(2.6,3.6);laser(e,e.fin?9:e.k==='M'?7:4)}}else{e.a+=e.w*dt;e.ft-=dt;if(e.ft<=0){e.ch=e.ch0=e.fin?1.2:e.k==='M'?1.5:1.3;e.chh=0;e.cs=SFX.charge(e.ch0,e.k==='M');if(!S.seen.lz){S.seen.lz=1;if(!tutOn())banner('#ff4d6d',T('lzT'),T('lzD'))}}}
         if(e.k==='M'){e.st-=dt;if(e.st<=0){e.st=e.fin?4.5:6;for(const o of(e.fin?[-.3,0,.3]:[-.25,.25]))S.E.push(drone(e.a+o,e.r,30))}}}}
     else if(e.k==='h'){if(e.r>e.tr)e.r-=e.v*dt;else e.a+=e.w*dt;e.life-=dt;if(e.life<=0){e.dead=1;SFX.holeOut();S.R.push({x:e.x,y:e.y,r:2,t:.5,v:-6});boom(e.x,e.y,'#b48cff',14);toast(T('holeGone'))}
       const da=adiff(e.a,S.a);if(Math.abs(da)<1)S.a=(S.a+Math.sign(da)*.14*(1-Math.abs(da))*dt+TAU)%TAU}
@@ -626,7 +682,7 @@ function update(dt){
     if(Math.abs(adiff(u.a,S.a))*RO<9&&Math.abs(u.r-RO)<7){u.dead=1;applySup(u.k);SFX.pickup(u.k);boom(sx,sy,SUPC[u.k],10)}
     else if(u.r>RSP-50){u.dead=1;toast(T('supLost'));SFX.miss()}}
   S.E=S.E.filter(e=>!e.dead);S.B=S.B.filter(b=>!b.dead);S.U=S.U.filter(u=>!u.dead);
-  for(const l of S.L)l.t-=dt;S.L=S.L.filter(l=>l.t>0);fx(dt);
+  for(const l of S.L)l.t-=dt;S.L=S.L.filter(l=>l.t>0);fx(dt);tutCheck(dt);
 }
 const SUPN=new Proxy({},{get:(o,k)=>L().supn[k]});
 const GNAME=new Proxy({},{get:(o,k)=>L().gname[k]});
